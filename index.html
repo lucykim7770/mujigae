@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>징검다리 서비스 무지개</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap');
+:root{--pr:#E8622A;--se:#F4956A;--ac:#3D7A5F;--dk:#2E1A0E;--cr:#FFF8F1;--lt:#FDEEDE;--mu:#9E7A60;--wh:#FFFFFF;--gy:#F0E8E0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:linear-gradient(135deg,#fff8f0,#fff0e8 50%,#fce8f8);min-height:100vh;color:var(--dk);}
+.hw{position:sticky;top:0;z-index:100;background:rgba(255,248,241,.96);backdrop-filter:blur(12px);border-bottom:1.5px solid #f0d8c0;}
+.hi{max-width:520px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+.logo{display:flex;align-items:center;gap:7px;}
+.li{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--pr),#ff6b9d);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.lt2{font-weight:900;font-size:18px;color:var(--dk);}
+.ls{appearance:none;background:var(--lt);border:1.5px solid #f0c8a0;border-radius:20px;padding:5px 24px 5px 10px;font-size:12px;font-weight:600;color:var(--pr);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23E8622A'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;font-family:inherit;}
+.db{background:#fff8e1;border-bottom:2px solid #ffd54f;padding:6px 14px;text-align:center;font-size:10.5px;color:#795548;max-width:520px;margin:0 auto;width:100%;line-height:1.55;}
+.db a{color:#795548;font-weight:700;}
+.sb{display:flex;gap:3px;justify-content:center;padding:12px 0 2px;max-width:520px;margin:0 auto;}
+.si{display:flex;align-items:center;gap:3px;padding:4px 9px;border-radius:18px;font-size:11px;font-weight:600;background:var(--gy);color:#b09080;transition:all .3s;}
+.si.active{background:linear-gradient(135deg,var(--pr),#ff6b9d);color:#fff;}
+.sa{color:#d0a080;font-size:10px;}
+main{max-width:520px;margin:0 auto;padding:14px 12px 50px;}
+.card{background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 4px 24px rgba(0,0,0,.07);margin-bottom:12px;position:relative;overflow:hidden;}
+.ct{font-size:17px;font-weight:900;color:var(--dk);margin-bottom:4px;}
+.cs{font-size:12px;color:var(--mu);margin-bottom:16px;line-height:1.6;}
+.bp{width:100%;padding:13px;background:linear-gradient(135deg,var(--pr),#ff6b9d);border:none;border-radius:48px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;box-shadow:0 3px 16px rgba(232,98,42,.36);transition:transform .15s;margin-bottom:0;}
+.bp:hover{transform:scale(1.02);}
+.bg2{width:100%;padding:10px;background:#fff;border:2px solid #f0d0b8;border-radius:48px;color:var(--mu);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;}
+.bg2:hover{border-color:var(--pr);color:var(--pr);}
+.fc{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin-bottom:8px;}
+.fn{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#fff;flex-shrink:0;}
+.ft{font-weight:700;font-size:13px;color:var(--dk);}
+.fd{font-size:11px;color:var(--mu);margin-top:1px;line-height:1.45;}
+.fg{margin-bottom:12px;}
+.fl{display:block;font-weight:700;font-size:12px;color:#6d3820;margin-bottom:4px;}
+.fs{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #f0d8c0;background:#fff;font-size:13px;color:var(--dk);font-family:inherit;outline:none;transition:border .2s;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239E7A60'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;}
+.fs:focus{border-color:var(--pr);}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:5px;}
+.si2 label{display:block;font-size:11px;font-weight:700;color:#6d3820;margin-bottom:3px;}
+.si2 input{width:100%;padding:9px 10px;border-radius:11px;border:2px solid #f0d8c0;font-size:14px;color:var(--dk);font-family:inherit;outline:none;transition:border .2s;text-align:center;font-weight:700;}
+.si2 input:focus{border-color:var(--pr);}
+.sh{font-size:10px;color:var(--mu);text-align:center;margin-bottom:12px;line-height:1.5;}
+.az{text-align:center;padding:36px 0;}
+.sc{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--pr),#ff6b9d);display:flex;align-items:center;justify-content:center;font-size:30px;animation:spin 1.4s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.asp{color:var(--mu);font-size:12px;margin:4px 0;opacity:0;}
+.asp.show{opacity:1;transition:opacity .5s;}
+.tabs{display:flex;gap:6px;margin-bottom:12px;}
+.tb{flex:1;padding:8px 2px;border:none;border-radius:12px;background:#fff;color:#906050;font-weight:600;font-size:11px;cursor:pointer;font-family:inherit;box-shadow:0 1px 6px rgba(0,0,0,.06);transition:all .2s;}
+.tb.active{background:linear-gradient(135deg,var(--pr),#ff6b9d);color:#fff;box-shadow:0 2px 12px rgba(232,98,42,.36);}
+.rw{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:10px;}
+.rtt{font-size:13px;font-weight:700;color:var(--dk);margin-bottom:2px;}
+.rsb{font-size:10px;color:var(--mu);margin-bottom:10px;line-height:1.5;}
+.rcw{position:relative;height:200px;}
+.rl{display:flex;gap:10px;justify-content:center;margin-top:7px;flex-wrap:wrap;}
+.rli{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--mu);}
+.rd{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.ws{margin-top:8px;padding:9px 11px;background:var(--lt);border-radius:11px;font-size:11px;color:var(--dk);line-height:1.7;}
+.skc{background:#fff;border-radius:16px;padding:13px 14px;margin-bottom:9px;box-shadow:0 2px 9px rgba(0,0,0,.06);border:2px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.skc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.1);}
+.skc.top{border-color:#ffb88c;}
+.skh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.skn{font-weight:800;font-size:14px;color:var(--dk);}
+.sbg{font-size:9px;background:var(--pr);color:#fff;border-radius:8px;padding:1px 6px;margin-right:4px;vertical-align:middle;}
+.ssc{font-weight:900;font-size:18px;color:var(--pr);}
+.ssl{font-size:9px;color:var(--mu);}
+.stg{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;}
+.tg{background:var(--lt);color:#d06030;border-radius:16px;padding:2px 8px;font-size:10px;font-weight:600;}
+.ski{font-size:11px;color:var(--mu);}
+.vn{background:#fff8e8;border-radius:12px;padding:10px 12px;margin-bottom:11px;border:1.5px solid #ffe0b0;font-size:12px;color:#806030;line-height:1.6;}
+.vc{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:9px;box-shadow:0 2px 9px rgba(0,0,0,.06);cursor:pointer;transition:transform .15s;border:2px solid transparent;}
+.vc:hover{transform:translateY(-2px);border-color:#f0c8a0;}
+.vci{display:flex;justify-content:space-between;align-items:center;}
+.vsj{font-weight:700;font-size:13px;color:var(--dk);}
+.vtm{font-size:11px;color:var(--mu);margin-top:2px;}
+.vsc{font-size:10px;color:#b08060;margin-top:1px;}
+.vth{font-size:10px;color:var(--mu);text-align:right;margin-top:4px;}
+.bf{background:#e8fff0;color:#30a050;border:1.5px solid #90d0a0;border-radius:16px;padding:3px 9px;font-weight:700;font-size:11px;}
+.bp2{background:#fff0f0;color:#d04040;border:1.5px solid #f0a0a0;border-radius:16px;padding:3px 9px;font-weight:700;font-size:11px;}
+.seats{font-size:9px;color:var(--mu);margin-top:2px;text-align:center;}
+/* 규정 카드 */
+.rc{background:#fff;border-radius:16px;margin-bottom:9px;box-shadow:0 2px 9px rgba(0,0,0,.06);overflow:hidden;}
+.rq{width:100%;padding:13px 15px;background:none;border:none;text-align:left;font-weight:700;font-size:13px;color:var(--dk);cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;line-height:1.4;}
+.rq .rqc{color:var(--pr);font-size:14px;transition:transform .3s;flex-shrink:0;margin-top:1px;}
+.rq.open .rqc{transform:rotate(90deg);}
+.ra{display:none;padding:0 15px 14px;}
+.ra.open{display:block;}
+.ra-body{font-size:12px;color:#706050;line-height:1.75;margin-bottom:8px;}
+.ra-items{margin:8px 0;}
+.ra-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:12px;color:var(--dk);}
+.ra-dot{width:6px;height:6px;border-radius:50%;background:var(--pr);flex-shrink:0;margin-top:5px;}
+.ra-link{display:inline-block;margin-top:8px;padding:6px 12px;background:var(--lt);border-radius:8px;font-size:11px;font-weight:700;color:var(--pr);text-decoration:none;}
+.ra-src{margin-top:8px;padding-top:7px;border-top:1px solid #f0e0d0;font-size:9px;color:#b09080;}
+.reg-category{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.rcat{padding:5px 12px;border-radius:16px;border:1.5px solid #f0d0b8;background:#fff;color:var(--mu);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;}
+.rcat.active{background:var(--pr);border-color:var(--pr);color:#fff;}
+/* 학교 모달 */
+.mo{position:fixed;inset:0;background:rgba(46,26,14,.6);z-index:200;display:flex;align-items:flex-end;justify-content:center;}
+.mo.hidden{display:none;}
+.ms{background:#fff;border-radius:22px 22px 0 0;padding:22px 18px 34px;width:100%;max-width:520px;max-height:85vh;overflow-y:auto;animation:su .28s ease;}
+@keyframes su{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.mh{width:38px;height:4px;background:#e0d0c0;border-radius:2px;margin:0 auto 16px;}
+.mn2{font-size:19px;font-weight:900;color:var(--dk);margin-bottom:2px;}
+.ma{font-size:12px;color:var(--mu);margin-bottom:14px;}
+.msec{margin-bottom:14px;}
+.mst{font-size:11px;font-weight:700;color:var(--pr);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase;}
+.mb2{font-size:13px;color:var(--dk);line-height:1.75;}
+.tc{display:flex;align-items:center;gap:11px;background:var(--lt);border-radius:12px;padding:11px 13px;}
+.ta{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--pr),var(--se));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.tn{font-weight:700;font-size:13px;color:var(--dk);}
+.ti{font-size:11px;color:var(--mu);margin-top:2px;line-height:1.5;white-space:pre-line;}
+.mab{width:100%;padding:13px;background:linear-gradient(135deg,var(--ac),#50c878);border:none;border-radius:48px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;margin-top:4px;}
+.mmb{width:100%;padding:10px;background:#fff;border:2px solid #f0d0b8;border-radius:48px;color:var(--mu);font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;margin-top:8px;}
+.mdc{font-size:10px;color:var(--mu);text-align:center;margin-top:7px;line-height:1.5;}
+.db2{background:#fff;border-radius:12px;padding:8px 12px;text-align:center;font-size:10px;color:#b09080;box-shadow:0 2px 6px rgba(0,0,0,.06);margin-top:10px;line-height:1.6;}
+.sb2{background:linear-gradient(135deg,var(--lt),#fce8f8);border:1.5px solid #ffd0b0;border-radius:14px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:#906040;line-height:1.7;}
+.hidden{display:none!important;}
+.pilot-badge{display:inline-block;background:var(--pr);color:#fff;font-size:10px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:middle;}
+.info-row{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--gy);border-radius:11px;margin-bottom:8px;flex-wrap:wrap;}
+.info-item{font-size:11px;color:var(--dk);}
+.info-item strong{color:var(--pr);}
+</style>
+</head>
+<body>
+<div class="hw">
+  <div class="hi">
+    <div class="logo"><div class="li">🌈</div><span class="lt2" id="logoTxt">무지개</span><span class="pilot-badge" data-i="pilotBadge">포항 파일럿</span></div>
+    <select class="ls" id="langSel" onchange="setLang(this.value)">
+      <option value="ko">🇰🇷 한국어</option><option value="vi">🇻🇳 Tiếng Việt</option>
+      <option value="zh">🇨🇳 中文</option><option value="en">🇺🇸 English</option>
+      <option value="tl">🇵🇭 Filipino</option><option value="uz">🇺🇿 O'zbek</option>
+      <option value="mn">🇲🇳 Монгол</option><option value="ne">🇳🇵 नेपाली</option>
+      <option value="ja">🇯🇵 日本語</option><option value="th">🇹🇭 ภาษาไทย</option>
+    </select>
+  </div>
+  <div class="db">⚠️ <strong data-i="disclaimerBold">기획 시안</strong> — <span data-i="disclaimerTxt">학교별 이주배경 학생 수·친화지수·바우처 세부 현황은 실제 공공데이터 연동 전 목표치이며 실제와 다를 수 있습니다.</span>
+  <a href="https://www.schoolinfo.go.kr" target="_blank">학교알리미</a> · <a href="https://open.neis.go.kr" target="_blank">나이스</a></div>
+</div>
+<div class="sb hidden" id="stepBar">
+  <div class="si" id="s1"><span data-i="step1">✏️ 입력</span></div>
+  <span class="sa">›</span>
+  <div class="si" id="s2"><span data-i="step2">🔍 분석</span></div>
+  <span class="sa">›</span>
+  <div class="si" id="s3"><span data-i="step3">📋 리포트</span></div>
+</div>
+<main>
+
+<!-- 홈 -->
+<div id="scHome">
+  <div class="card" style="text-align:center;padding:28px 18px;">
+    <div style="font-size:54px;margin-bottom:9px;">🌈</div>
+    <h1 style="font-size:21px;font-weight:900;color:var(--dk);margin-bottom:6px;" data-i="homeTitle">징검다리 서비스 '무지개'</h1>
+    <p style="font-size:12px;color:var(--mu);margin-bottom:16px;line-height:1.6;" data-i="homeSub">다문화 가정의 교육 정보 격차 해소를 위한 공공데이터 AI 진학 케어 솔루션</p>
+    <button class="bp" onclick="go(1)" data-i="startBtn">시작하기 →</button>
+  </div>
+  <div class="fc" style="background:#fff0e8;"><div class="fn" style="background:var(--pr);">01</div><div><div class="ft" data-i="f1t">진학 규정 AI 해석</div><div class="fd" data-i="f1d">복잡한 입학전형을 모국어로 쉽게</div></div></div>
+  <div class="fc" style="background:#f0f8ff;"><div class="fn" style="background:var(--ac);">02</div><div><div class="ft" data-i="f2t">다문화 친화학교 추천</div><div class="fd" data-i="f2d">읍면동 단위 근접 학교 · 이중언어 강사</div></div></div>
+  <div class="fc" style="background:#f0fff4;"><div class="fn" style="background:#E8962A;">03</div><div><div class="ft" data-i="f3t">학습 분석 & 방과후 연결</div><div class="fd" data-i="f3d">과목별 점수로 전국 평균 비교 + 맞춤 수업</div></div></div>
+  <div class="db2">📊 공공데이터포털 · 학교알리미 · 나이스 · 경북포항교육지원청</div>
+</div>
+
+<!-- 입력 -->
+<div id="scInput" class="hidden">
+  <div class="card">
+    <h2 class="ct" data-i="inputTitle">정보 입력</h2>
+    <p class="cs" data-i="inputSub">자녀 정보를 입력하면 거주지 인근 포항 학교 맞춤 분석을 시작합니다.</p>
+    <div class="fg"><label class="fl" data-i="lbGu">구 선택</label>
+      <select class="fs" id="inGu" onchange="updateDong()">
+        <option value="" data-i="selOpt">선택해주세요</option>
+        <option value="north" data-i="northGu">포항 북구</option>
+        <option value="south" data-i="southGu">포항 남구</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl" data-i="lbDong">읍면동 선택</label>
+      <select class="fs" id="inDong"><option value="" data-i="selDongOpt">구를 먼저 선택하세요</option></select>
+    </div>
+    <div class="fg"><label class="fl" data-i="lbGrade">자녀 학년</label>
+      <select class="fs" id="inGrade">
+        <option value="" data-i="selOpt">선택해주세요</option>
+        <option value="e1" data-i="ge1">초등 1학년</option><option value="e2" data-i="ge2">초등 2학년</option>
+        <option value="e3" data-i="ge3">초등 3학년</option><option value="e4" data-i="ge4">초등 4학년</option>
+        <option value="e5" data-i="ge5">초등 5학년</option><option value="e6" data-i="ge6">초등 6학년</option>
+        <option value="m1" data-i="gm1">중학 1학년 (준비중)</option>
+        <option value="h1" data-i="gh1">고등 1학년 (준비중)</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl" data-i="lbNation">자녀 이주배경 국적</label>
+      <select class="fs" id="inNation">
+        <option value="" data-i="selOpt">선택해주세요</option>
+        <option value="vn" data-i="nvn">베트남 🇻🇳</option>
+        <option value="cn" data-i="ncn">중국 🇨🇳</option>
+        <option value="ph" data-i="nph">필리핀 🇵🇭</option>
+        <option value="uz" data-i="nuz">우즈베키스탄 🇺🇿</option>
+        <option value="mn" data-i="nmn">몽골 🇲🇳</option>
+        <option value="np" data-i="nnp">네팔 🇳🇵</option>
+        <option value="jp" data-i="njp">일본 🇯🇵</option>
+        <option value="th" data-i="nth">태국 🇹🇭</option>
+        <option value="other" data-i="nother">기타</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label class="fl" data-i="lbScore">자녀 과목별 최근 점수 (0~100)</label>
+      <div class="sg">
+        <div class="si2"><label data-i="sKor">국어</label><input type="number" id="scK" min="0" max="100" placeholder="0-100"></div>
+        <div class="si2"><label data-i="sEng">영어</label><input type="number" id="scE" min="0" max="100" placeholder="0-100"></div>
+        <div class="si2"><label data-i="sMath">수학</label><input type="number" id="scM" min="0" max="100" placeholder="0-100"></div>
+        <div class="si2"><label data-i="sSoc">사회</label><input type="number" id="scS" min="0" max="100" placeholder="0-100"></div>
+        <div class="si2" style="grid-column:1/-1;"><label data-i="sSci">과학</label><input type="number" id="scSc" min="0" max="100" placeholder="0-100"></div>
+      </div>
+      <p class="sh" data-i="scoreHint">최근 시험 점수를 입력해주세요. 모르는 과목은 비워두셔도 됩니다.</p>
+    </div>
+    <button class="bp" onclick="startAnalyze()" data-i="analyzeBtn" style="margin-bottom:9px;">AI 분석 시작 →</button>
+    <button class="bg2" onclick="go(0)" data-i="backBtn">← 돌아가기</button>
+  </div>
+</div>
+
+<!-- 분석 중 -->
+<div id="scAnalyze" class="hidden">
+  <div class="card"><div class="az">
+    <div class="sc">🔍</div>
+    <h3 style="font-size:17px;font-weight:800;margin-bottom:12px;" data-i="analyzingTitle">AI 분석 중...</h3>
+    <p class="asp" id="as1" data-i="as1">✓ 경북포항교육지원청 입학전형 규정 조회 중</p>
+    <p class="asp" id="as2" data-i="as2">✓ 읍면동 인근 학교 데이터 불러오는 중</p>
+    <p class="asp" id="as3" data-i="as3">✓ 과목별 점수 전국·지역 평균 비교 중</p>
+    <p class="asp" id="as4" data-i="as4">✓ 나이스 방과후 바우처 수업 매칭 중</p>
+  </div></div>
+</div>
+
+<!-- 결과 -->
+<div id="scResult" class="hidden">
+  <div class="sb2" id="summaryBanner"></div>
+  <div class="tabs">
+    <button class="tb active" id="tabSch" onclick="switchTab('sch')" data-i="tabSch">학교 추천</button>
+    <button class="tb" id="tabLearn" onclick="switchTab('learn')" data-i="tabLearn">학습 분석</button>
+    <button class="tb" id="tabReg" onclick="switchTab('reg')" data-i="tabReg">규정 안내</button>
+  </div>
+  <div id="tcSch">
+    <div id="schoolList"></div>
+    <div class="db2" data-i="schoolNote">학교 주소·전화: 학교알리미 2024 공시 기준 | 이주배경 학생 수·친화지수: 기획 목표치*</div>
+  </div>
+  <div id="tcLearn" class="hidden">
+    <div class="rw" id="radarWrap">
+      <div class="rtt" data-i="radarTitle">과목별 학습 분석</div>
+      <div class="rsb" data-i="radarSub">자녀 점수 vs 전국 평균 vs 포항 지역 평균 비교 ※ 평균치는 교육부 기초학력 통계 기반 추정치</div>
+      <div class="rcw"><canvas id="radarChart"></canvas></div>
+      <div class="rl">
+        <div class="rli"><div class="rd" style="background:rgba(232,98,42,.9);"></div><span data-i="legChild">자녀 점수</span></div>
+        <div class="rli"><div class="rd" style="background:rgba(61,122,95,.8);"></div><span data-i="legNat">전국 평균</span></div>
+        <div class="rli"><div class="rd" style="background:rgba(100,149,237,.8);"></div><span data-i="legReg">포항 지역 평균</span></div>
+      </div>
+      <div class="ws" id="weakSubjects"></div>
+    </div>
+    <div class="vn" id="voucherNotice"></div>
+    <div id="voucherList"></div>
+    <div class="db2" data-i="voucherNote">방과후 제도: 나이스(open.neis.go.kr) · 교육부 자유수강권 규정 | 수업 세부: 기획 목표치</div>
+  </div>
+  <div id="tcReg" class="hidden">
+    <div class="reg-category" id="regCats"></div>
+    <div id="regList"></div>
+    <div class="db2" data-i="regNote">출처: 경상북도교육청 2026학년도 입학전형 기본계획 | 공공데이터포털(data.go.kr)</div>
+  </div>
+  <div style="margin-top:12px;"><button class="bg2" onclick="go(0)" data-i="restartBtn">← 처음으로</button></div>
+</div>
+</main>
+
+<!-- 학교/수업 모달 -->
+<div class="mo hidden" id="modal" onclick="closeModal(event)">
+  <div class="ms" id="modalSheet">
+    <div class="mh"></div>
+    <div class="mn2" id="mTitle"></div>
+    <div class="ma" id="mSub"></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// 번역 딕셔너리 — 모든 동적 텍스트 포함
+// ══════════════════════════════════════
+const LANG = {
+ko:{
+  pilotBadge:"포항 파일럿", disclaimerBold:"기획 시안",
+  disclaimerTxt:"학교별 이주배경 학생 수·친화지수·바우처 세부 현황은 실제 공공데이터 연동 전 목표치이며 실제와 다를 수 있습니다.",
+  homeTitle:"징검다리 서비스 '무지개'", homeSub:"다문화 가정의 교육 정보 격차 해소를 위한 공공데이터 AI 진학 케어 솔루션",
+  startBtn:"시작하기 →", f1t:"진학 규정 AI 해석", f1d:"복잡한 입학전형을 모국어로 쉽게",
+  f2t:"다문화 친화학교 추천", f2d:"읍면동 단위 근접 학교 · 이중언어 강사",
+  f3t:"학습 분석 & 방과후 연결", f3d:"과목별 점수로 전국 평균 비교 + 맞춤 수업",
+  inputTitle:"정보 입력", inputSub:"자녀 정보를 입력하면 거주지 인근 포항 학교 맞춤 분석을 시작합니다.",
+  lbGu:"구 선택", lbDong:"읍면동 선택", lbGrade:"자녀 학년", lbNation:"자녀 이주배경 국적",
+  lbScore:"자녀 과목별 최근 점수 (0~100)",
+  selOpt:"선택해주세요", selDongOpt:"구를 먼저 선택하세요",
+  northGu:"포항 북구", southGu:"포항 남구",
+  ge1:"초등 1학년",ge2:"초등 2학년",ge3:"초등 3학년",ge4:"초등 4학년",ge5:"초등 5학년",ge6:"초등 6학년",
+  gm1:"중학 1학년 (준비중)",gh1:"고등 1학년 (준비중)",
+  nvn:"베트남 🇻🇳",ncn:"중국 🇨🇳",nph:"필리핀 🇵🇭",nuz:"우즈베키스탄 🇺🇿",nmn:"몽골 🇲🇳",nnp:"네팔 🇳🇵",njp:"일본 🇯🇵",nth:"태국 🇹🇭",nother:"기타",
+  sKor:"국어",sEng:"영어",sMath:"수학",sSoc:"사회",sSci:"과학",
+  scoreHint:"최근 시험 점수를 입력해주세요. 모르는 과목은 비워두셔도 됩니다.",
+  analyzeBtn:"AI 분석 시작 →", backBtn:"← 돌아가기",
+  analyzingTitle:"AI 분석 중...",
+  as1:"✓ 경북포항교육지원청 입학전형 규정 조회 중",as2:"✓ 읍면동 인근 학교 데이터 불러오는 중",
+  as3:"✓ 과목별 점수 전국·지역 평균 비교 중",as4:"✓ 나이스 방과후 바우처 수업 매칭 중",
+  step1:"✏️ 입력",step2:"🔍 분석",step3:"📋 리포트",
+  tabSch:"학교 추천",tabLearn:"학습 분석",tabReg:"규정 안내",
+  restartBtn:"← 처음으로",
+  radarTitle:"과목별 학습 분석",
+  radarSub:"자녀 점수 vs 전국 평균 vs 포항 지역 평균 비교 ※ 평균치는 교육부 기초학력 통계 기반 추정치",
+  legChild:"자녀 점수",legNat:"전국 평균",legReg:"포항 지역 평균",
+  weakLabel:"보충 추천 과목:",noScore:"점수 미입력 — 비교 분석을 건너뜁니다.",
+  voucherNoticeWeak:"과목이 전국 평균보다 낮습니다. 아래 방과후 수업을 추천합니다. 자유수강권 적용 가능.",
+  voucherNoticeAll:"방과후 바우처 신청 가능한 수업 목록입니다.",
+  recBadge:"추천",freeLbl:"무료",paidLbl:"유료",seatsLbl:"잔여석",
+  tapHint:"탭하여 상세 정보 및 신청 →",
+  schoolNote:"학교 주소·전화: 학교알리미 2024 공시 기준 | 이주배경 학생 수·친화지수: 기획 목표치*",
+  voucherNote:"방과후 제도: 나이스(open.neis.go.kr) · 교육부 자유수강권 규정 | 수업 세부: 기획 목표치",
+  regNote:"출처: 경상북도교육청 2026학년도 입학전형 기본계획 | 공공데이터포털(data.go.kr)",
+  // 학교 모달
+  mSchInfo:"학교 기본정보",mMulti:"이주배경 학생",mBilingual:"이중언어 강사",mPolicy:"다문화 정책학교",mVoucher:"방과후 바우처",
+  mYes:"있음",mNo:"없음",mCenter:"중점학교",mMapBtn:"📍 구글 지도에서 위치 보기",mApplyBtn:"경북포항교육지원청 방과후 신청 →",mClose:"닫기",
+  // 수업 모달
+  mTeacher:"담당 선생님",mCourse:"교육 내용 개요",mSchedule:"수업 일정 및 신청 정보",
+  mDisclaimer:"※ 기획 시안입니다. 교사 정보·수업 내용은 목표치이며, 실제 신청은 학교 및 교육지원청을 통해 확인하세요.",
+  // 규정 카테고리
+  regCatAll:"전체",regCatAdmit:"입학 지원",regCatLearn:"학습 지원",regCatLife:"생활 지원",regCatCounsel:"상담·심리",
+  // 친화지수
+  friendScore:"친화지수",distLbl:"거주지에서",
+  // 태그 번역
+  tagCenter:"다문화 중점학교",tagPolicy:"다문화 정책학교",tagBilingual:"이중언어 강사",tagBilingualMulti:"이중언어 강사(복수)",tagVoucher:"방과후 바우처",tagPriority:"우선배정",
+  allGoodScore:"모든 입력 과목이 전국 평균 이상입니다.",
+  rank1:"추천 1순위",rank2:"2순위",rank3:"3순위",
+},
+vi:{
+  pilotBadge:"Thí điểm Pohang", disclaimerBold:"Bản kế hoạch",
+  disclaimerTxt:"Số học sinh, điểm thân thiện và thông tin học phí chi tiết là giá trị mục tiêu trước khi kết nối dữ liệu thực tế.",
+  homeTitle:"Dịch vụ Mujigae", homeSub:"Giải pháp AI giúp gia đình đa văn hóa tiếp cận thông tin giáo dục",
+  startBtn:"Bắt đầu →", f1t:"Giải thích quy định nhập học AI", f1d:"Quy định phức tạp bằng tiếng mẹ đẻ",
+  f2t:"Đề xuất trường thân thiện", f2d:"Trường gần nhà · Giáo viên song ngữ",
+  f3t:"Phân tích học lực & Kết nối lớp học", f3d:"So sánh điểm với trung bình toàn quốc",
+  inputTitle:"Nhập thông tin", inputSub:"Nhập thông tin của con để bắt đầu phân tích trường gần nhà tại Pohang.",
+  lbGu:"Chọn quận", lbDong:"Chọn phường/xã", lbGrade:"Lớp của con", lbNation:"Quốc tịch của con",
+  lbScore:"Điểm các môn gần nhất (0~100)",
+  selOpt:"Vui lòng chọn", selDongOpt:"Hãy chọn quận trước",
+  northGu:"Bắc Pohang", southGu:"Nam Pohang",
+  ge1:"Lớp 1",ge2:"Lớp 2",ge3:"Lớp 3",ge4:"Lớp 4",ge5:"Lớp 5",ge6:"Lớp 6",
+  gm1:"Lớp 7 (sắp ra mắt)",gh1:"Lớp 10 (sắp ra mắt)",
+  nvn:"Việt Nam 🇻🇳",ncn:"Trung Quốc 🇨🇳",nph:"Philippines 🇵🇭",nuz:"Uzbekistan 🇺🇿",nmn:"Mông Cổ 🇲🇳",nnp:"Nepal 🇳🇵",njp:"Nhật Bản 🇯🇵",nth:"Thái Lan 🇹🇭",nother:"Khác",
+  sKor:"Tiếng Hàn",sEng:"Tiếng Anh",sMath:"Toán",sSoc:"Xã hội",sSci:"Khoa học",
+  scoreHint:"Nhập điểm thi gần nhất. Có thể để trống môn không biết.",
+  analyzeBtn:"Bắt đầu phân tích AI →", backBtn:"← Quay lại",
+  analyzingTitle:"Đang phân tích...",
+  as1:"✓ Đang tra cứu quy định tuyển sinh",as2:"✓ Đang tải dữ liệu trường gần nhà",
+  as3:"✓ Đang so sánh điểm với trung bình",as4:"✓ Đang tìm lớp học phù hợp",
+  step1:"✏️ Nhập",step2:"🔍 Phân tích",step3:"📋 Báo cáo",
+  tabSch:"Trường học",tabLearn:"Học lực",tabReg:"Quy định",
+  restartBtn:"← Trang chủ",
+  radarTitle:"Phân tích học lực theo môn",
+  radarSub:"So sánh điểm của con với trung bình toàn quốc và Pohang ※ Trung bình dựa trên thống kê giáo dục",
+  legChild:"Điểm của con",legNat:"TB toàn quốc",legReg:"TB Pohang",
+  weakLabel:"Môn cần bổ sung:",noScore:"Không có điểm — Bỏ qua phân tích so sánh.",
+  voucherNoticeWeak:"môn thấp hơn trung bình toàn quốc. Đề xuất các lớp học dưới đây.",
+  voucherNoticeAll:"Danh sách lớp học có thể đăng ký phiếu học.",
+  recBadge:"Đề xuất",freeLbl:"MIỄN PHÍ",paidLbl:"Trả phí",seatsLbl:"Còn chỗ",
+  tapHint:"Nhấn để xem chi tiết và đăng ký →",
+  schoolNote:"Địa chỉ·SĐT: dựa trên công bố schoolinfo.go.kr 2024 | Số học sinh: giá trị mục tiêu*",
+  voucherNote:"Căn cứ pháp lý: neis.go.kr · Quy định phiếu học của Bộ Giáo dục | Chi tiết lớp học: giá trị mục tiêu",
+  regNote:"Nguồn: Kế hoạch tuyển sinh Sở GD Gyeongbuk 2026 | data.go.kr",
+  mSchInfo:"Thông tin cơ bản",mMulti:"Học sinh đa văn hóa",mBilingual:"Giáo viên song ngữ",mPolicy:"Trường đa văn hóa",mVoucher:"Phiếu học",
+  mYes:"Có",mNo:"Không",mCenter:"Trường trọng điểm",mMapBtn:"📍 Xem vị trí trên Google Maps",mApplyBtn:"Đăng ký lớp học sau giờ học →",mClose:"Đóng",
+  mTeacher:"Giáo viên",mCourse:"Nội dung khóa học",mSchedule:"Lịch học và thông tin đăng ký",
+  mDisclaimer:"※ Bản kế hoạch. Thông tin giáo viên là giá trị mục tiêu. Đăng ký thực tế qua trường học.",
+  regCatAll:"Tất cả",regCatAdmit:"Nhập học",regCatLearn:"Học tập",regCatLife:"Cuộc sống",regCatCounsel:"Tư vấn",
+  friendScore:"Điểm thân thiện",distLbl:"Khoảng cách",
+  tagCenter:"Trường trọng điểm",tagPolicy:"Trường đa văn hóa",tagBilingual:"Giáo viên song ngữ",tagBilingualMulti:"Nhiều giáo viên song ngữ",tagVoucher:"Phiếu học",tagPriority:"Ưu tiên nhập học",
+  allGoodScore:"Tất cả các môn đã nhập đều cao hơn trung bình toàn quốc.",
+  rank1:"Đề xuất #1",rank2:"#2",rank3:"#3",
+},
+zh:{
+  pilotBadge:"浦项试点", disclaimerBold:"规划方案",
+  disclaimerTxt:"学校各项数据为实际对接前的目标值，可能与实际情况不同。",
+  homeTitle:"징검다리 服务 '무지개'", homeSub:"通过公共数据AI消除多文化家庭教育信息差距",
+  startBtn:"开始 →", f1t:"AI解读入学规定", f1d:"用母语了解复杂规定",
+  f2t:"多元文化友好学校推荐", f2d:"附近学校 · 双语教师",
+  f3t:"学习分析&课后连接", f3d:"按科目比较全国平均分",
+  inputTitle:"输入信息", inputSub:"输入孩子信息，开始分析附近浦项学校。",
+  lbGu:"选择区", lbDong:"选择镇/洞", lbGrade:"孩子年级", lbNation:"孩子国籍",
+  lbScore:"孩子各科近期成绩 (0~100)",
+  selOpt:"请选择", selDongOpt:"请先选择区",
+  northGu:"浦项北区", southGu:"浦项南区",
+  ge1:"小学1年级",ge2:"小学2年级",ge3:"小学3年级",ge4:"小学4年级",ge5:"小学5年级",ge6:"小学6年级",
+  gm1:"初中1年级 (即将开放)",gh1:"高中1年级 (即将开放)",
+  nvn:"越南 🇻🇳",ncn:"中国 🇨🇳",nph:"菲律宾 🇵🇭",nuz:"乌兹别克斯坦 🇺🇿",nmn:"蒙古 🇲🇳",nnp:"尼泊尔 🇳🇵",njp:"日本 🇯🇵",nth:"泰国 🇹🇭",nother:"其他",
+  sKor:"语文",sEng:"英语",sMath:"数学",sSoc:"社会",sSci:"科学",
+  scoreHint:"请输入近期考试成绩。不知道的科目可以留空。",
+  analyzeBtn:"开始AI分析 →", backBtn:"← 返回",
+  analyzingTitle:"AI分析中...",
+  as1:"✓ 正在查询庆北浦项教育支援厅入学规定",as2:"✓ 正在加载附近学校数据",
+  as3:"✓ 正在与全国平均分比较",as4:"✓ 正在匹配课后课程",
+  step1:"✏️ 输入",step2:"🔍 分析",step3:"📋 报告",
+  tabSch:"学校推荐",tabLearn:"学习分析",tabReg:"规定说明",
+  restartBtn:"← 首页",
+  radarTitle:"各科学习分析",
+  radarSub:"孩子成绩 vs 全国平均 vs 浦项地区平均 ※ 平均值基于教育部基础学力统计",
+  legChild:"孩子成绩",legNat:"全国平均",legReg:"浦项平均",
+  weakLabel:"推荐补习科目：",noScore:"未输入成绩 — 跳过比较分析。",
+  voucherNoticeWeak:"科目低于全国平均分。推荐以下课后补习班。",
+  voucherNoticeAll:"可申请课后补贴的课程列表。",
+  recBadge:"推荐",freeLbl:"免费",paidLbl:"付费",seatsLbl:"剩余名额",
+  tapHint:"点击查看详情及报名 →",
+  schoolNote:"地址·电话：基于2024年公示 | 学生数·友好指数：规划目标值*",
+  voucherNote:"政策依据：neis.go.kr · 教育部自由听课券规定 | 课程详情：规划目标值",
+  regNote:"来源：庆尚北道教育厅2026学年度入学选拔基本计划 | data.go.kr",
+  mSchInfo:"学校基本信息",mMulti:"多元文化学生",mBilingual:"双语教师",mPolicy:"多元文化政策学校",mVoucher:"课后补贴",
+  mYes:"有",mNo:"无",mCenter:"重点学校",mMapBtn:"📍 在谷歌地图查看位置",mApplyBtn:"庆北浦项教育支援厅课后报名 →",mClose:"关闭",
+  mTeacher:"授课教师",mCourse:"课程内容概要",mSchedule:"上课时间及报名信息",
+  mDisclaimer:"※ 规划方案。教师信息为目标值，实际报名请通过学校或教育支援厅确认。",
+  regCatAll:"全部",regCatAdmit:"入学支持",regCatLearn:"学习支持",regCatLife:"生活支持",regCatCounsel:"心理咨询",
+  friendScore:"友好指数",distLbl:"距离",
+  tagCenter:"多元文化重点学校",tagPolicy:"多元文化政策学校",tagBilingual:"双语教师",tagBilingualMulti:"多名双语教师",tagVoucher:"课后补贴",tagPriority:"优先录取",
+  allGoodScore:"所有已输入科目均高于全国平均分。",
+  rank1:"推荐第1名",rank2:"第2名",rank3:"第3名",
+},
+en:{
+  pilotBadge:"Pohang Pilot", disclaimerBold:"Planning Prototype",
+  disclaimerTxt:"School data figures are target values before actual public data integration and may differ from reality.",
+  homeTitle:"Mujigae Service", homeSub:"AI solution bridging the education information gap for multicultural families",
+  startBtn:"Get Started →", f1t:"AI Enrollment Guidance", f1d:"Complex rules explained in your language",
+  f2t:"Multicultural School Matching", f2d:"Nearby schools · Bilingual teachers",
+  f3t:"Learning Analysis & Class Connection", f3d:"Compare scores with national average",
+  inputTitle:"Enter Information", inputSub:"Enter your child's info to find nearby schools in Pohang.",
+  lbGu:"Select District", lbDong:"Select Neighborhood", lbGrade:"Child's Grade", lbNation:"Child's Nationality",
+  lbScore:"Child's Recent Scores by Subject (0~100)",
+  selOpt:"Please select", selDongOpt:"Select district first",
+  northGu:"Pohang North", southGu:"Pohang South",
+  ge1:"Grade 1",ge2:"Grade 2",ge3:"Grade 3",ge4:"Grade 4",ge5:"Grade 5",ge6:"Grade 6",
+  gm1:"Middle School (coming soon)",gh1:"High School (coming soon)",
+  nvn:"Vietnam 🇻🇳",ncn:"China 🇨🇳",nph:"Philippines 🇵🇭",nuz:"Uzbekistan 🇺🇿",nmn:"Mongolia 🇲🇳",nnp:"Nepal 🇳🇵",njp:"Japan 🇯🇵",nth:"Thailand 🇹🇭",nother:"Other",
+  sKor:"Korean",sEng:"English",sMath:"Math",sSoc:"Social Studies",sSci:"Science",
+  scoreHint:"Enter recent test scores. You may leave unknown subjects blank.",
+  analyzeBtn:"Start AI Analysis →", backBtn:"← Back",
+  analyzingTitle:"Analyzing...",
+  as1:"✓ Querying Pohang Education Office enrollment rules",as2:"✓ Loading nearby school data",
+  as3:"✓ Comparing scores with national/regional averages",as4:"✓ Matching after-school voucher classes",
+  step1:"✏️ Input",step2:"🔍 Analyze",step3:"📋 Report",
+  tabSch:"Schools",tabLearn:"Learning",tabReg:"Regulations",
+  restartBtn:"← Home",
+  radarTitle:"Learning Analysis by Subject",
+  radarSub:"Child's scores vs National avg vs Pohang avg ※ Averages based on MOE basic learning statistics",
+  legChild:"Child's Score",legNat:"National Avg",legReg:"Pohang Avg",
+  weakLabel:"Recommended support:",noScore:"No scores entered — skipping comparison.",
+  voucherNoticeWeak:"subjects below national average. Recommended after-school classes below.",
+  voucherNoticeAll:"After-school classes available for voucher application.",
+  recBadge:"Rec",freeLbl:"FREE",paidLbl:"Paid",seatsLbl:"Seats",
+  tapHint:"Tap for details and enrollment →",
+  schoolNote:"Address·Phone: schoolinfo.go.kr 2024 public data | Student count·Score: planning target*",
+  voucherNote:"Policy basis: neis.go.kr · MOE free voucher rules | Class details: planning target",
+  regNote:"Source: Gyeongbuk Education Office 2026 enrollment plan | data.go.kr",
+  mSchInfo:"School Info",mMulti:"Multicultural Students",mBilingual:"Bilingual Teacher",mPolicy:"Policy School",mVoucher:"After-school Voucher",
+  mYes:"Yes",mNo:"No",mCenter:"Center School",mMapBtn:"📍 View on Google Maps",mApplyBtn:"Pohang Education Office After-school Enrollment →",mClose:"Close",
+  mTeacher:"Teacher",mCourse:"Course Overview",mSchedule:"Schedule & Enrollment Info",
+  mDisclaimer:"※ Planning prototype. Teacher info is target value. Contact school for actual enrollment.",
+  regCatAll:"All",regCatAdmit:"Enrollment",regCatLearn:"Learning",regCatLife:"Living",regCatCounsel:"Counseling",
+  friendScore:"Score",distLbl:"Distance",
+  tagCenter:"Multicultural Focus School",tagPolicy:"Multicultural Policy School",tagBilingual:"Bilingual Teacher",tagBilingualMulti:"Multiple Bilingual Teachers",tagVoucher:"After-school Voucher",tagPriority:"Priority Admission",
+  allGoodScore:"All entered subjects are above the national average.",
+  rank1:"Top Rec #1",rank2:"#2",rank3:"#3",
+}
+};
+// 기타 언어는 영어 기반 폴백
+['tl','uz','mn','ne','ja','th'].forEach(l=>{LANG[l]={...LANG.en,pilotBadge:"Pohang Pilot"};});
+
+// ══════════════════════════════════════
+// 읍면동 데이터
+// ══════════════════════════════════════
+const DONG_MAP = {
+  north:["덕산동","우현동","항도동","환호동","남빈동","두호동","환여동","학산동","장성동","양덕동","흥해읍","청하면","신광면","기계면","죽장면","기타"],
+  south:["해도동","효자동","이동","지곡동","일월동","상도동","송도동","동촌동","청림동","구룡포읍","연일읍","오천읍","대송면","동해면","기타"]
+};
+
+// ══════════════════════════════════════
+// 방과후 수업 데이터
+// ══════════════════════════════════════
+const VOUCHERS = [
+  {id:"v1",subject:{ko:"수학 기초",vi:"Toán cơ bản",zh:"数学基础",en:"Basic Math"},school:"포항중앙초",time:"월·수 16:00~17:00",free:true,seats:3,weakFor:["수학","Math","Toán","数学"],
+   teacher:"이민준",teacherInfo:"경북대 수학교육과 졸업 / 초등 수학 지도 경력 8년",avatar:"👨‍🏫",
+   course:{ko:"수 감각 및 연산 능력 향상을 위한 기초 과정입니다. 곱셈·나눗셈 원리 이해, 분수·소수 개념 도입, 문장제 문제 풀이 전략을 단계별로 학습합니다.",vi:"Khóa học cơ bản nâng cao cảm giác số và kỹ năng tính toán.",zh:"提升数感和运算能力的基础课程，分步学习乘除法原理、分数小数概念。",en:"Basic course to improve number sense and computation. Step-by-step learning of multiplication/division principles, fractions, and word problems."},
+   applyUrl:"https://www.gbe.kr/ph/main.do"},
+  {id:"v2",subject:{ko:"한국어 집중",vi:"Tiếng Hàn chuyên sâu",zh:"韩语强化",en:"Korean Intensive"},school:"포항해도초",time:"화·목 15:30~16:30",free:true,seats:1,weakFor:["국어","Korean","Tiếng Hàn","语文"],
+   teacher:"김나래",teacherInfo:"한국어교육 전공 석사 / 다문화 학생 한국어 지도 전문",avatar:"👩‍🏫",
+   course:{ko:"이주배경 학생을 위한 한국어 집중 과정입니다. 일상 어휘 확장, 교과서 지문 읽기·쓰기, 발표 연습을 통해 학교생활 언어 능력을 키웁니다.",vi:"Khóa học tiếng Hàn chuyên sâu dành cho học sinh có nền tảng di cư. Mở rộng từ vựng, đọc sách giáo khoa và luyện thuyết trình.",zh:"面向有移民背景学生的韩语强化课程，拓展日常词汇，练习阅读教科书和演讲。",en:"Intensive Korean course for immigrant-background students. Vocabulary expansion, textbook reading/writing, and presentation practice."},
+   applyUrl:"https://www.gbe.kr/ph/main.do"},
+  {id:"v3",subject:{ko:"독서·이해력",vi:"Đọc hiểu",zh:"阅读理解",en:"Reading Comprehension"},school:"효자초",time:"화·금 16:00~17:00",free:true,seats:4,weakFor:["국어","사회","Korean","Social Studies","Tiếng Hàn","Xã hội","语文","社会"],
+   teacher:"박지원",teacherInfo:"국어교육과 졸업 / 독서교육 지도사 자격 보유",avatar:"👩‍🏫",
+   course:{ko:"다양한 분야의 책을 읽고 내용을 요약·분석하는 능력을 기릅니다.",vi:"Phát triển khả năng đọc hiểu và phân tích qua nhiều thể loại sách khác nhau.",zh:"通过阅读各领域书籍，培养摘要和分析能力。",en:"Develops ability to read and summarize/analyze books across various genres."},
+   applyUrl:"https://www.gbe.kr/ph/main.do"},
+  {id:"v4",subject:{ko:"과학탐구",vi:"Khám phá khoa học",zh:"科学探究",en:"Science Exploration"},school:"두호초",time:"금 14:30~15:30",free:true,seats:6,weakFor:["과학","Science","Khoa học","科学"],
+   teacher:"최현수",teacherInfo:"과학교육과 졸업 / 실험 중심 수업 전문",avatar:"👨‍🏫",
+   course:{ko:"실험·탐구 활동 중심의 과학 기초 과정입니다.",vi:"Khóa học khoa học cơ bản tập trung vào thí nghiệm và khám phá.",zh:"以实验探究活动为主的科学基础课程。",en:"Basic science course centered on experiments and inquiry activities."},
+   applyUrl:"https://www.gbe.kr/ph/main.do"},
+  {id:"v5",subject:{ko:"사회탐구",vi:"Khám phá xã hội",zh:"社会探究",en:"Social Studies"},school:"환여초",time:"수 15:00~16:00",free:true,seats:5,weakFor:["사회","Social Studies","Xã hội","社会"],
+   teacher:"정수아",teacherInfo:"사회교육과 졸업 / 다문화 사회 이해 교육 전문",avatar:"👩‍🏫",
+   course:{ko:"지역사회·역사·문화 탐구 활동을 통해 사회 과목 기초를 다집니다.",vi:"Củng cố kiến thức xã hội qua các hoạt động khám phá cộng đồng địa phương.",zh:"通过地区社会、历史、文化探究活动打好社会科目基础。",en:"Builds social studies foundation through local community, history, and culture exploration."},
+   applyUrl:"https://www.gbe.kr/ph/main.do"},
+  {id:"v6",subject:{ko:"창의수학",vi:"Toán sáng tạo",zh:"创意数学",en:"Creative Math"},school:"포항중앙초",time:"목 16:00~17:00",free:true,seats:2,weakFor:[],
+   teacher:"이민준",teacherInfo:"경북대 수학교육과 졸업 / 초등 수학 지도 경력 8년",avatar:"👨‍🏫",
+   course:{ko:"수학적 사고력과 창의력을 키우는 심화 과정입니다.",vi:"Khóa học nâng cao phát triển tư duy toán học và sáng tạo.",zh:"培养数学思维和创造力的进阶课程。",en:"Advanced course to develop mathematical thinking and creativity."},
+   applyUrl:"https://www.gbe.kr/ph/main.do"},
+  {id:"v7",subject:{ko:"영어 회화",vi:"Hội thoại tiếng Anh",zh:"英语口语",en:"English Conversation"},school:"환여초",time:"수 14:00~15:00",free:false,seats:5,weakFor:["영어","English","Tiếng Anh","英语"],
+   teacher:"Sarah Kim",teacherInfo:"영어영문학 졸업 / 영어 회화 지도 전문",avatar:"👩‍🏫",
+   course:{ko:"일상 생활 영어 회화 중심 과정입니다.",vi:"Khóa học hội thoại tiếng Anh hàng ngày.",zh:"以日常英语口语为主的课程。",en:"Daily life English conversation focused course."},
+   applyUrl:"https://www.gbe.kr/ph/main.do"},
+];
+
+// ══════════════════════════════════════
+// 규정 데이터 (다국어 + 카테고리)
+// ══════════════════════════════════════
+const REGS = [
+  {cat:"admit",
+   title:{ko:"다문화 우선 배정이란?",vi:"Ưu tiên nhập học đa văn hóa là gì?",zh:"多文化优先分配是什么？",en:"What is Multicultural Priority Admission?"},
+   body:{ko:"다문화가족지원법 및 경상북도교육청 2026학년도 입학전형 기본계획에 따라, 이주배경 가정 자녀는 거주지 인근 학교에 우선 입학 배정을 신청할 수 있습니다.",
+         vi:"Theo Luật hỗ trợ gia đình đa văn hóa, con em gia đình đa văn hóa có thể đăng ký ưu tiên vào trường gần nơi cư trú.",
+         zh:"根据多文化家庭支援法，多文化家庭子女可申请优先就近入学。",
+         en:"Under the Multicultural Family Support Act, children of immigrant-background families may apply for priority admission to nearby schools."},
+   items:{ko:["신청 기관: 경북포항교육지원청 (054-290-0700)","신청 시기: 초등 전입 시 수시 신청 가능","필요 서류: 가족관계증명서 + 외국인등록증"],
+          vi:["Cơ quan: Sở GD Gyeongbuk Pohang (054-290-0700)","Thời gian: Có thể đăng ký bất cứ lúc nào khi chuyển trường tiểu học","Giấy tờ: Giấy chứng nhận quan hệ gia đình + Thẻ ngoại kiều"],
+          zh:["申请机关：庆北浦项教育支援厅 (054-290-0700)","申请时间：小学转学时随时可申请","所需材料：家庭关系证明书+外国人登录证"],
+          en:["Apply at: Gyeongbuk Pohang Education Support Office (054-290-0700)","Timing: Can apply anytime when transferring to elementary school","Documents: Family relation certificate + Alien Registration Card"]},
+   link:"https://www.gbe.kr/ph/main.do",
+   src:"경상북도교육청 2026학년도 초·중학교 입학전형 기본계획"},
+  {cat:"admit",
+   title:{ko:"다문화 예비학교란?",vi:"Trường dự bị đa văn hóa là gì?",zh:"多文化预备学校是什么？",en:"What is a Multicultural Preparatory School?"},
+   body:{ko:"한국어 능력이 부족한 이주배경 학생이 일반 학교에 입학하기 전, 또는 입학 초기에 한국어·교과 학습을 집중 지원하는 학교입니다.",
+         vi:"Trường hỗ trợ học sinh có nền tảng di cư học tiếng Hàn và các môn học trước hoặc ngay sau khi nhập học vào trường thông thường.",
+         zh:"为韩语能力不足的移民背景学生，在入读普通学校前或初期提供韩语和学科集中支持的学校。",
+         en:"A school that provides intensive Korean language and academic support for immigrant-background students before or at the start of regular school enrollment."},
+   items:{ko:["포항 지역 다문화 예비학교 문의: 경북포항교육지원청","교육 기간: 3개월~1년 (수준에 따라 조정)","비용: 무료 (급식 포함)"],
+          vi:["Liên hệ: Sở GD Pohang","Thời gian: 3 tháng đến 1 năm","Chi phí: Miễn phí (bao gồm bữa ăn)"],
+          zh:["咨询：浦项教育支援厅","教育期间：3个月~1年","费用：免费（含餐食）"],
+          en:["Inquire: Pohang Education Support Office","Duration: 3 months to 1 year","Cost: Free (meals included)"]},
+   link:"https://www.gbe.kr/ph/main.do",
+   src:"교육부 다문화교육 지원계획"},
+  {cat:"learn",
+   title:{ko:"방과후 자유수강권이란?",vi:"Phiếu học tự do sau giờ học là gì?",zh:"课后自由听课券是什么？",en:"What is the After-School Free Voucher?"},
+   body:{ko:"교육부 방과후학교 자유수강권 사업으로, 저소득층 및 다문화 가정 학생에게 연간 최대 80만원 상당의 방과후 수업을 무료로 제공합니다.",
+         vi:"Chương trình phiếu học của Bộ GD, cung cấp miễn phí các lớp học sau giờ học trị giá tối đa 800.000 won mỗi năm cho học sinh gia đình đa văn hóa.",
+         zh:"教育部课后学校自由听课券项目，为多文化家庭学生每年免费提供最多80万韩元的课后课程。",
+         en:"MOE after-school voucher program providing up to 800,000 won in free after-school classes annually for multicultural family students."},
+   items:{ko:["신청 기관: 재학 중인 학교 담임선생님","지원 금액: 연간 최대 80만원","대상: 다문화가정, 저소득층, 한부모가정","신청 시기: 학기 초 (3월, 9월)"],
+          vi:["Đăng ký qua: Giáo viên chủ nhiệm tại trường","Hỗ trợ: Tối đa 800.000 won/năm","Đối tượng: Gia đình đa văn hóa, thu nhập thấp","Thời gian: Đầu học kỳ (tháng 3, tháng 9)"],
+          zh:["申请渠道：就读学校班主任","支持金额：每年最多80万韩元","对象：多文化家庭、低收入家庭、单亲家庭","申请时间：学期初（3月、9月）"],
+          en:["Apply through: Homeroom teacher at your school","Amount: Up to 800,000 won/year","Eligible: Multicultural, low-income, single-parent families","Timing: Start of semester (March, September)"]},
+   link:"https://open.neis.go.kr",
+   src:"나이스 교육정보 개방포털(open.neis.go.kr) · 교육부 자유수강권 사업 안내"},
+  {cat:"learn",
+   title:{ko:"이중언어 강사 지원이란?",vi:"Hỗ trợ giáo viên song ngữ là gì?",zh:"双语教师支持是什么？",en:"What is Bilingual Teacher Support?"},
+   body:{ko:"다문화 학생의 원활한 학교생활 적응을 위해 해당 학생의 출신 국가 언어를 구사하는 이중언어 강사가 수업 및 상담을 지원합니다.",
+         vi:"Giáo viên song ngữ hỗ trợ học sinh đa văn hóa thích nghi với cuộc sống học đường thông qua giảng dạy và tư vấn bằng ngôn ngữ mẹ đẻ.",
+         zh:"为帮助多文化学生顺利适应学校生活，提供会讲该学生母国语言的双语教师，支持教学和咨询。",
+         en:"Bilingual teachers fluent in students' home country language support classes and counseling to help multicultural students adapt to school life."},
+   items:{ko:["배치 학교: 다문화 정책학교·중점학교 중심","지원 언어: 베트남어, 중국어, 필리핀어 등","확인 방법: 학교알리미 → 해당 학교 검색 → 교직원 현황"],
+          vi:["Trường được phân bổ: Chủ yếu tại trường đa văn hóa","Ngôn ngữ hỗ trợ: Tiếng Việt, Trung, Philippines...","Cách kiểm tra: schoolinfo.go.kr → Tìm trường → Danh sách giáo viên"],
+          zh:["配置学校：主要为多文化政策学校·重点学校","支持语言：越南语、中文、菲律宾语等","查询方式：schoolinfo.go.kr → 搜索学校 → 教职员情况"],
+          en:["Placed at: Multicultural policy/center schools primarily","Languages: Vietnamese, Chinese, Filipino, etc.","Check at: schoolinfo.go.kr → Search school → Staff status"]},
+   link:"https://www.schoolinfo.go.kr",
+   src:"학교알리미(schoolinfo.go.kr) 경북포항 2024년 공시"},
+  {cat:"life",
+   title:{ko:"포항 다문화가족지원센터",vi:"Trung tâm hỗ trợ gia đình đa văn hóa Pohang",zh:"浦项多文化家庭支援中心",en:"Pohang Multicultural Family Support Center"},
+   body:{ko:"포항 다문화가족지원센터에서 한국어 교육, 통·번역 서비스, 자녀 학습 지원, 심리 상담 등을 무료로 제공합니다.",
+         vi:"Trung tâm cung cấp miễn phí dịch vụ dạy tiếng Hàn, phiên dịch, hỗ trợ học tập cho con cái và tư vấn tâm lý.",
+         zh:"中心免费提供韩语教育、翻译服务、子女学习辅导和心理咨询等服务。",
+         en:"The center provides free Korean education, translation services, child learning support, and psychological counseling."},
+   items:{ko:["주소: 경북 포항시 남구 포스코대로 218","전화: 054-272-0006","운영: 평일 09:00~18:00","서비스: 한국어 교육, 통번역, 자녀 학습, 취업 지원"],
+          vi:["Địa chỉ: 218 Posco-daero, Nam Pohang","SĐT: 054-272-0006","Giờ mở: T2-T6, 9:00-18:00","Dịch vụ: Tiếng Hàn, phiên dịch, hỗ trợ học tập, việc làm"],
+          zh:["地址：庆北浦项市南区浦斯科大路218","电话：054-272-0006","营业：平日09:00~18:00","服务：韩语教育、翻译、子女学习、就业支持"],
+          en:["Address: 218 Posco-daero, Nam-gu, Pohang","Phone: 054-272-0006","Hours: Weekdays 09:00~18:00","Services: Korean education, translation, child learning, employment"]},
+   link:"https://www.liveinkorea.kr",
+   src:"여성가족부 다문화가족지원포털(liveinkorea.kr)"},
+  {cat:"life",
+   title:{ko:"교육비 지원 제도",vi:"Hỗ trợ học phí",zh:"教育费补贴制度",en:"Education Cost Support"},
+   body:{ko:"다문화 가정 학생은 취학 전 교육비 지원, 초중고 교육비 지원, 방과후 바우처 등 다양한 교육비 지원 제도를 받을 수 있습니다.",
+         vi:"Học sinh gia đình đa văn hóa có thể nhận nhiều loại hỗ trợ học phí khác nhau, bao gồm hỗ trợ trước khi đi học, hỗ trợ tiểu/trung/cao học và phiếu học.",
+         zh:"多文化家庭学生可享受学前教育费支援、中小高教育费支援、课后补贴等多种教育费用支持。",
+         en:"Multicultural family students can receive various education cost supports including pre-school, K-12, and after-school vouchers."},
+   items:{ko:["유아학비·보육료: 어린이집·유치원 등록금 지원","초중고 교육비: 교육급여(최저교육비 100%)","방과후 자유수강권: 연간 최대 80만원","신청: 복지로(www.bokjiro.go.kr) 또는 읍면동 주민센터"],
+          vi:["Học phí mầm non: Hỗ trợ học phí nhà trẻ/mẫu giáo","Học phí phổ thông: Trợ cấp giáo dục (100% mức tối thiểu)","Phiếu học: Tối đa 800.000 won/năm","Đăng ký: www.bokjiro.go.kr hoặc phường/xã địa phương"],
+          zh:["幼儿学费：托幼机构学费支援","中小高教育费：教育补贴（最低教育费100%）","课后自由听课券：每年最多80万韩元","申请：www.bokjiro.go.kr或居住地居委会"],
+          en:["Preschool: Childcare/kindergarten tuition support","K-12: Education benefit (100% of minimum)","After-school voucher: Up to 800,000 won/year","Apply: www.bokjiro.go.kr or local community center"]},
+   link:"https://www.bokjiro.go.kr",
+   src:"복지로(bokjiro.go.kr) · 교육부 교육급여 사업"},
+  {cat:"counsel",
+   title:{ko:"다문화 학생 심리·정서 지원",vi:"Hỗ trợ tâm lý và cảm xúc cho học sinh đa văn hóa",zh:"多文化学生心理情感支持",en:"Psychological & Emotional Support for Multicultural Students"},
+   body:{ko:"학교 내 위(Wee)클래스 및 지역 내 다문화 전문 상담 기관을 통해 이주배경 학생의 심리·정서 지원을 받을 수 있습니다.",
+         vi:"Học sinh có thể nhận hỗ trợ tâm lý qua lớp Wee tại trường và các cơ quan tư vấn đa văn hóa trong khu vực.",
+         zh:"通过学校内Wee班和地区多文化专业咨询机构，为移民背景学生提供心理情感支持。",
+         en:"Psychological support is available through school Wee classes and regional multicultural counseling centers."},
+   items:{ko:["학교 위클래스: 학교 내 상담교사 1:1 상담","포항교육지원청 Wee센터: 054-290-0750","포항 다문화가족지원센터 상담: 054-272-0006","학교폭력 신고: 117 (24시간)"],
+          vi:["Wee Class tại trường: Tư vấn 1:1 với giáo viên tư vấn","Trung tâm Wee Pohang: 054-290-0750","Tư vấn đa văn hóa: 054-272-0006","Báo cáo bắt nạt học đường: 117 (24 giờ)"],
+          zh:["学校Wee班：与学校辅导老师1:1咨询","浦项教育支援厅Wee中心：054-290-0750","多文化家庭支援中心咨询：054-272-0006","校园暴力举报：117（24小时）"],
+          en:["School Wee Class: 1:1 counseling with school counselor","Pohang Wee Center: 054-290-0750","Multicultural counseling: 054-272-0006","School violence hotline: 117 (24hrs)"]},
+   link:"https://www.wee.go.kr",
+   src:"교육부 Wee 프로젝트 · 포항교육지원청"},
+];
+
+// ══════════════════════════════════════
+// 전국·포항 평균 (교육부 기초학력 통계 기반 추정치)
+// ══════════════════════════════════════
+const AVG_N = {kor:72,eng:68,math:65,soc:74,sci:70};
+const AVG_P = {kor:70,eng:65,math:62,soc:72,sci:68};
+
+// ══════════════════════════════════════
+// 앱 상태
+// ══════════════════════════════════════
+let lang='ko', step=0, ui={}, radarInst=null, applyUrl='', schools=[];
+
+// ── 언어 설정 ──
+function setLang(l){
+  lang=l;
+  const t=LANG[l]||LANG.en;
+  // data-i 일괄 번역
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const k=el.getAttribute('data-i');
+    if(t[k]!==undefined) el.textContent=t[k];
+  });
+  document.getElementById('logoTxt').textContent='무지개';
+  // 선택박스 옵션 번역
+  ['inGu','inGrade','inNation'].forEach(id=>{
+    const sel=document.getElementById(id);
+    if(!sel) return;
+    sel.querySelectorAll('option[data-i]').forEach(opt=>{
+      const k=opt.getAttribute('data-i');
+      if(t[k]) opt.textContent=t[k];
+    });
+  });
+  // 읍면동 재렌더
+  updateDong();
+  // 결과 화면이 열려 있으면 재렌더
+  if(step===3) renderAll();
+}
+
+// ── 화면 전환 ──
+function go(n){
+  step=n;
+  ['scHome','scInput','scAnalyze','scResult'].forEach((id,i)=>
+    document.getElementById(id).classList.toggle('hidden',i!==n));
+  const sb=document.getElementById('stepBar');
+  sb.classList.toggle('hidden',n===0);
+  ['s1','s2','s3'].forEach((id,i)=>
+    document.getElementById(id).classList.toggle('active',n>=i+1));
+  window.scrollTo(0,0);
+}
+
+// ── 읍면동 드롭다운 업데이트 ──
+function updateDong(){
+  const gu=document.getElementById('inGu').value;
+  const sel=document.getElementById('inDong');
+  const t=LANG[lang]||LANG.en;
+  sel.innerHTML='';
+  if(!gu){
+    const o=document.createElement('option');
+    o.value='';o.textContent=t.selDongOpt||'구를 먼저 선택하세요';
+    sel.appendChild(o);return;
+  }
+  const dongs=DONG_MAP[gu]||[];
+  const ph=document.createElement('option');
+  ph.value='';ph.textContent=t.selOpt||'선택해주세요';
+  sel.appendChild(ph);
+  dongs.forEach(d=>{
+    const o=document.createElement('option');
+    o.value=d;o.textContent=d;
+    sel.appendChild(o);
+  });
+}
+
+// ── 분석 시작 ──
+function startAnalyze(){
+  const gu=document.getElementById('inGu').value;
+  const dong=document.getElementById('inDong').value;
+  const grade=document.getElementById('inGrade').value;
+  const nation=document.getElementById('inNation').value;
+  if(!gu||!dong||!grade||!nation){
+    alert((LANG[lang]||LANG.en).selOpt||'모든 항목을 선택해주세요.');return;
+  }
+  const p=id=>{const v=parseInt(document.getElementById(id).value);return isNaN(v)?null:Math.min(100,Math.max(0,v));};
+  ui={gu,dong,grade,nation,scores:{kor:p('scK'),eng:p('scE'),math:p('scM'),soc:p('scS'),sci:p('scSc')}};
+  go(2);
+  ['as1','as2','as3','as4'].forEach((id,i)=>{
+    document.getElementById(id).classList.remove('show');
+    setTimeout(()=>document.getElementById(id).classList.add('show'),300+i*550);
+  });
+  // 학교 데이터 인라인 (fetch 불필요 — 미리보기·GitHub Pages 모두 작동)
+  schools = [{"id": "ph001", "name": "포항초등학교", "dong": "덕산동", "gu": "north", "addr": "경북 포항시 북구 서동로47번길 23", "tel": "054-246-3314", "lat": 36.032, "lng": 129.363, "multicultural": 18, "bilingual": false, "policy": false, "voucher": true, "score": 68, "tags": ["bilingual_no", "voucher"]}, {"id": "ph002", "name": "포항중앙초등학교", "dong": "우현동", "gu": "north", "addr": "경북 포항시 북구 우창동로 73", "tel": "054-242-4990", "lat": 36.022, "lng": 129.356, "multicultural": 42, "bilingual": true, "policy": true, "voucher": true, "score": 88, "tags": ["policy", "bilingual", "voucher"]}, {"id": "ph003", "name": "포항항도초등학교", "dong": "항도동", "gu": "north", "addr": "경북 포항시 북구 항도길 13", "tel": "054-247-2721", "lat": 36.03, "lng": 129.371, "multicultural": 15, "bilingual": false, "policy": false, "voucher": true, "score": 65, "tags": ["voucher"]}, {"id": "ph004", "name": "포항해맞이초등학교", "dong": "환호동", "gu": "north", "addr": "경북 포항시 북구 환호로 37", "tel": "054-241-8831", "lat": 36.046, "lng": 129.373, "multicultural": 12, "bilingual": false, "policy": false, "voucher": true, "score": 63, "tags": ["voucher"]}, {"id": "ph005", "name": "포항남부초등학교", "dong": "남빈동", "gu": "north", "addr": "경북 포항시 북구 중앙로 41", "tel": "054-247-4963", "lat": 36.032, "lng": 129.37, "multicultural": 22, "bilingual": true, "policy": false, "voucher": true, "score": 74, "tags": ["bilingual", "voucher"]}, {"id": "ph006", "name": "포항동부초등학교", "dong": "두호동", "gu": "north", "addr": "경북 포항시 북구 두호로 85", "tel": "054-250-7140", "lat": 36.05, "lng": 129.377, "multicultural": 19, "bilingual": false, "policy": false, "voucher": true, "score": 70, "tags": ["voucher"]}, {"id": "ph007", "name": "환여초등학교", "dong": "환여동", "gu": "north", "addr": "경북 포항시 북구 환호로 150", "tel": "054-230-8500", "lat": 36.048, "lng": 129.368, "multicultural": 28, "bilingual": true, "policy": false, "voucher": true, "score": 83, "tags": ["bilingual", "voucher", "priority"]}, {"id": "ph008", "name": "두호초등학교", "dong": "두호동", "gu": "north", "addr": "경북 포항시 북구 두호동", "tel": "054-231-0200", "lat": 36.052, "lng": 129.374, "multicultural": 19, "bilingual": false, "policy": false, "voucher": true, "score": 76, "tags": ["voucher"]}, {"id": "ph009", "name": "학산초등학교", "dong": "학산동", "gu": "north", "addr": "경북 포항시 북구 학산동", "tel": "054-231-4200", "lat": 36.042, "lng": 129.362, "multicultural": 12, "bilingual": false, "policy": false, "voucher": true, "score": 71, "tags": ["voucher"]}, {"id": "ph010", "name": "장성초등학교", "dong": "장성동", "gu": "north", "addr": "경북 포항시 북구 장성동", "tel": "054-230-7200", "lat": 36.035, "lng": 129.358, "multicultural": 16, "bilingual": false, "policy": false, "voucher": true, "score": 67, "tags": ["voucher"]}, {"id": "ph011", "name": "양덕초등학교", "dong": "양덕동", "gu": "north", "addr": "경북 포항시 북구 양덕동", "tel": "054-231-5500", "lat": 36.038, "lng": 129.355, "multicultural": 11, "bilingual": false, "policy": false, "voucher": true, "score": 64, "tags": ["voucher"]}, {"id": "ph012", "name": "흥해초등학교", "dong": "흥해읍", "gu": "north", "addr": "경북 포항시 북구 흥해읍", "tel": "054-261-3114", "lat": 36.095, "lng": 129.351, "multicultural": 24, "bilingual": true, "policy": false, "voucher": true, "score": 77, "tags": ["bilingual", "voucher"]}, {"id": "ph013", "name": "곡강초등학교", "dong": "흥해읍", "gu": "north", "addr": "경북 포항시 북구 흥해읍 용천리", "tel": "054-261-0121", "lat": 36.105, "lng": 129.34, "multicultural": 8, "bilingual": false, "policy": false, "voucher": false, "score": 58, "tags": []}, {"id": "ph014", "name": "청하초등학교", "dong": "청하면", "gu": "north", "addr": "경북 포항시 북구 청하면", "tel": "054-232-4000", "lat": 36.143, "lng": 129.34, "multicultural": 10, "bilingual": false, "policy": false, "voucher": true, "score": 60, "tags": ["voucher"]}, {"id": "ph015", "name": "신광초등학교", "dong": "신광면", "gu": "north", "addr": "경북 포항시 북구 신광면", "tel": "054-261-7041", "lat": 36.083, "lng": 129.31, "multicultural": 6, "bilingual": false, "policy": false, "voucher": false, "score": 52, "tags": []}, {"id": "ph016", "name": "기계초등학교", "dong": "기계면", "gu": "north", "addr": "경북 포항시 북구 기계면", "tel": "054-262-2012", "lat": 36.048, "lng": 129.238, "multicultural": 7, "bilingual": false, "policy": false, "voucher": false, "score": 53, "tags": []}, {"id": "ph017", "name": "죽장초등학교", "dong": "죽장면", "gu": "north", "addr": "경북 포항시 북구 죽장면", "tel": "054-263-5015", "lat": 36.073, "lng": 129.202, "multicultural": 4, "bilingual": false, "policy": false, "voucher": false, "score": 48, "tags": []}, {"id": "ph018", "name": "포항해도초등학교", "dong": "해도동", "gu": "south", "addr": "경북 포항시 남구 해도동", "tel": "054-272-1800", "lat": 36.009, "lng": 129.371, "multicultural": 58, "bilingual": true, "policy": true, "voucher": true, "score": 91, "tags": ["center", "bilingual", "policy", "voucher"]}, {"id": "ph019", "name": "효자초등학교", "dong": "효자동", "gu": "south", "addr": "경북 포항시 남구 효성로 30", "tel": "054-272-6316", "lat": 36.008, "lng": 129.348, "multicultural": 35, "bilingual": true, "policy": true, "voucher": true, "score": 85, "tags": ["policy", "bilingual", "voucher"]}, {"id": "ph020", "name": "이동초등학교", "dong": "이동", "gu": "south", "addr": "경북 포항시 남구 포스코대로 147-10", "tel": "054-275-4937", "lat": 36.0, "lng": 129.342, "multicultural": 22, "bilingual": false, "policy": false, "voucher": true, "score": 78, "tags": ["voucher"]}, {"id": "ph021", "name": "포항제철초등학교", "dong": "지곡동", "gu": "south", "addr": "경북 포항시 남구 지곡로 67", "tel": "054-279-4745", "lat": 35.992, "lng": 129.332, "multicultural": 8, "bilingual": false, "policy": false, "voucher": false, "score": 62, "tags": []}, {"id": "ph022", "name": "포항일월초등학교", "dong": "일월동", "gu": "south", "addr": "경북 포항시 남구 일월동", "tel": "054-273-3400", "lat": 36.012, "lng": 129.358, "multicultural": 26, "bilingual": false, "policy": false, "voucher": true, "score": 74, "tags": ["voucher"]}, {"id": "ph023", "name": "포항상도초등학교", "dong": "상도동", "gu": "south", "addr": "경북 포항시 남구 상도동", "tel": "054-272-4800", "lat": 36.005, "lng": 129.362, "multicultural": 30, "bilingual": true, "policy": false, "voucher": true, "score": 80, "tags": ["bilingual", "voucher"]}, {"id": "ph024", "name": "포항송도초등학교", "dong": "송도동", "gu": "south", "addr": "경북 포항시 남구 송도동", "tel": "054-272-3900", "lat": 36.018, "lng": 129.368, "multicultural": 14, "bilingual": false, "policy": false, "voucher": true, "score": 65, "tags": ["voucher"]}, {"id": "ph025", "name": "포항동촌초등학교", "dong": "동촌동", "gu": "south", "addr": "경북 포항시 남구 동촌동", "tel": "054-274-1300", "lat": 36.002, "lng": 129.354, "multicultural": 20, "bilingual": false, "policy": false, "voucher": true, "score": 72, "tags": ["voucher"]}, {"id": "ph026", "name": "포항청림초등학교", "dong": "청림동", "gu": "south", "addr": "경북 포항시 남구 청림동", "tel": "054-272-6700", "lat": 35.998, "lng": 129.36, "multicultural": 18, "bilingual": false, "policy": false, "voucher": true, "score": 68, "tags": ["voucher"]}, {"id": "ph027", "name": "구룡포초등학교", "dong": "구룡포읍", "gu": "south", "addr": "경북 포항시 남구 구룡포읍", "tel": "054-276-2531", "lat": 35.988, "lng": 129.559, "multicultural": 32, "bilingual": true, "policy": false, "voucher": true, "score": 78, "tags": ["bilingual", "voucher"]}, {"id": "ph028", "name": "연일초등학교", "dong": "연일읍", "gu": "south", "addr": "경북 포항시 남구 연일읍", "tel": "054-284-2024", "lat": 35.97, "lng": 129.375, "multicultural": 20, "bilingual": false, "policy": false, "voucher": true, "score": 70, "tags": ["voucher"]}, {"id": "ph029", "name": "오천초등학교", "dong": "오천읍", "gu": "south", "addr": "경북 포항시 남구 오천읍", "tel": "054-291-2014", "lat": 35.945, "lng": 129.356, "multicultural": 15, "bilingual": false, "policy": false, "voucher": true, "score": 63, "tags": ["voucher"]}, {"id": "ph030", "name": "대송초등학교", "dong": "대송면", "gu": "south", "addr": "경북 포항시 남구 대송면", "tel": "054-284-2515", "lat": 35.94, "lng": 129.402, "multicultural": 9, "bilingual": false, "policy": false, "voucher": false, "score": 56, "tags": []}, {"id": "ph031", "name": "동해초등학교", "dong": "동해면", "gu": "south", "addr": "경북 포항시 남구 동해면", "tel": "054-291-7022", "lat": 35.915, "lng": 129.464, "multicultural": 12, "bilingual": false, "policy": false, "voucher": false, "score": 58, "tags": []}];
+  setTimeout(()=>{go(3);renderAll();},2800);
+}
+
+// ── 학교 필터 & 정렬 ──
+function getSchools(){
+  let list=schools.filter(s=>s.gu===ui.gu);
+  // 같은 동 우선 → 친화지수 내림차순
+  list.sort((a,b)=>{
+    const aD=a.dong===ui.dong?1:0;
+    const bD=b.dong===ui.dong?1:0;
+    if(bD!==aD) return bD-aD;
+    return b.score-a.score;
+  });
+  // 이주배경 국적에 따른 이중언어 보정
+  if(['vn','cn','ph'].includes(ui.nation)){
+    list.forEach(s=>{if(s.bilingual) s._boost=5;});
+    list.sort((a,b)=>(b.score+(b._boost||0))-(a.score+(a._boost||0)));
+  }
+  return list.slice(0,4);
+}
+
+// ── 전체 결과 렌더 ──
+function renderAll(){
+  const t=LANG[lang]||LANG.en;
+  const gMap={e1:'초등 1',e2:'초등 2',e3:'초등 3',e4:'초등 4',e5:'초등 5',e6:'초등 6',m1:'중1',h1:'고1'};
+  const nMap={vn:'🇻🇳',cn:'🇨🇳',ph:'🇵🇭',uz:'🇺🇿',mn:'🇲🇳',np:'🇳🇵',jp:'🇯🇵',th:'🇹🇭',other:'🌏'};
+  document.getElementById('summaryBanner').innerHTML=
+    `📍 ${ui.dong} (${ui.gu==='north'?t.northGu||'북구':t.southGu||'남구'}) &nbsp;|&nbsp; 🎒 ${gMap[ui.grade]||ui.grade} &nbsp;|&nbsp; 🌏 ${nMap[ui.nation]||ui.nation}`;
+  renderSchools(t);
+  renderRadar(t);
+  renderVouchers(t);
+  renderRegs(t,'all');
+}
+
+// ── 학교 카드 렌더 ──
+function renderSchools(t){
+  const list=getSchools();
+  const sl=document.getElementById('schoolList');sl.innerHTML='';
+  if(!list.length){
+    sl.innerHTML=`<div style="text-align:center;padding:30px;color:var(--mu);">해당 지역 학교 데이터를 불러올 수 없습니다.</div>`;return;
+  }
+  list.forEach((s,i)=>{
+    const tags=buildTags(s,t);
+    const rankLabel=i===0?t.rank1||'추천 1순위':i===1?t.rank2||'2순위':i===2?t.rank3||'3순위':'';
+    const sameD=s.dong===ui.dong?'🏠 거주지 인근':'';
+    const div=document.createElement('div');
+    div.className='skc'+(i===0?' top':'');
+    div.innerHTML=`
+      <div class="skh">
+        <div>${i===0?`<span class="sbg">${rankLabel}</span>`:''}<span class="skn">${s.name}</span></div>
+        <div style="text-align:right"><div class="ssc">${s.score}</div><div class="ssl">${t.friendScore||'친화지수'}</div></div>
+      </div>
+      <div class="stg">${tags.map(tg=>`<span class="tg">${tg}</span>`).join('')}${sameD?`<span class="tg" style="background:#e8f4e8;color:#2d7a2d;">🏠 거주지 인근</span>`:''}</div>
+      <div class="ski">📍 ${s.addr} &nbsp; 📞 ${s.tel} &nbsp; 👥 이주배경 ${s.multicultural}명*</div>`;
+    div.addEventListener('click',()=>openSchoolModal(s,t));
+    sl.appendChild(div);
+  });
+}
+
+function buildTags(s,t){
+  const tags=[];
+  if(s.policy && s.multicultural>=40) tags.push(t.tagCenter||'다문화 중점학교');
+  else if(s.policy) tags.push(t.tagPolicy||'다문화 정책학교');
+  if(s.bilingual) tags.push(s.multicultural>=40?t.tagBilingualMulti||'이중언어 강사(복수)':t.tagBilingual||'이중언어 강사');
+  if(s.voucher) tags.push(t.tagVoucher||'방과후 바우처');
+  if(s.tags&&s.tags.includes('priority')) tags.push(t.tagPriority||'우선배정');
+  return tags;
+}
+
+// ── 학교 모달 ──
+function openSchoolModal(s,t){
+  document.getElementById('mTitle').textContent=s.name;
+  document.getElementById('mSub').textContent=s.addr+' · '+s.tel;
+  const tags=buildTags(s,t);
+  document.getElementById('mBody').innerHTML=`
+    <div class="msec">
+      <div class="mst">${t.mSchInfo||'학교 기본정보'}</div>
+      <div class="info-row">
+        <div class="info-item">👥 ${t.mMulti||'이주배경 학생'}: <strong>${s.multicultural}명*</strong></div>
+        <div class="info-item">🗣️ ${t.mBilingual||'이중언어 강사'}: <strong>${s.bilingual?(t.mYes||'있음'):(t.mNo||'없음')}</strong></div>
+        <div class="info-item">🏫 ${t.mPolicy||'정책학교'}: <strong>${s.policy?(s.multicultural>=40?(t.mCenter||'중점학교'):(t.mYes||'있음')):(t.mNo||'없음')}</strong></div>
+        <div class="info-item">🎫 ${t.mVoucher||'방과후 바우처'}: <strong>${s.voucher?(t.mYes||'있음'):(t.mNo||'없음')}</strong></div>
+      </div>
+      <div class="stg">${tags.map(tg=>`<span class="tg">${tg}</span>`).join('')}</div>
+    </div>
+    <button class="mab" onclick="window.open('https://maps.google.com/?q=${encodeURIComponent(s.addr)}','_blank')">${t.mMapBtn||'📍 구글 지도에서 위치 보기'}</button>
+    <button class="mmb" onclick="window.open('https://www.gbe.kr/ph/main.do','_blank')">${t.mApplyBtn||'경북포항교육지원청 방과후 신청 →'}</button>
+    <div class="mdc">* ${t.schoolNote||'이주배경 학생 수·친화지수: 기획 목표치'}</div>`;
+  document.getElementById('modal').classList.remove('hidden');
+}
+
+// ── 수업 모달 ──
+function openVoucherModal(v,t){
+  const subj=v.subject[lang]||v.subject.ko||v.subject.en;
+  const course=v.course[lang]||v.course.ko||v.course.en;
+  document.getElementById('mTitle').textContent=subj;
+  document.getElementById('mSub').textContent='🏫 '+v.school;
+  document.getElementById('mBody').innerHTML=`
+    <div class="msec">
+      <div class="mst">${t.mTeacher||'담당 선생님'}</div>
+      <div class="tc">
+        <div class="ta">${v.avatar}</div>
+        <div><div class="tn">${v.teacher}</div><div class="ti">${v.teacherInfo}</div></div>
+      </div>
+    </div>
+    <div class="msec">
+      <div class="mst">${t.mCourse||'교육 내용 개요'}</div>
+      <div class="mb2">${course}</div>
+    </div>
+    <div class="msec">
+      <div class="mst">${t.mSchedule||'수업 일정 및 신청 정보'}</div>
+      <div class="mb2">🕐 ${v.time}<br>${t.seatsLbl||'잔여석'}: <strong>${v.seats}</strong><br>${t.freeLbl||'수강료'}: <strong style="color:${v.free?'#30a050':'#d04040'}">${v.free?(t.freeLbl||'무료')+' (자유수강권 적용)':(t.paidLbl||'유료')}</strong></div>
+    </div>
+    <button class="mab" onclick="window.open('${v.applyUrl}','_blank')">${t.mApplyBtn||'경북포항교육지원청 방과후 신청 →'}</button>
+    <div class="mdc">${t.mDisclaimer||'※ 기획 시안입니다.'}</div>`;
+  applyUrl=v.applyUrl;
+  document.getElementById('modal').classList.remove('hidden');
+}
+
+function closeModal(e){
+  if(e.target===document.getElementById('modal'))
+    document.getElementById('modal').classList.add('hidden');
+}
+
+// ── 레이더 차트 ──
+function renderRadar(t){
+  const sc=ui.scores;
+  const hasAny=Object.values(sc).some(v=>v!==null);
+  const wrap=document.getElementById('radarWrap');
+  if(!hasAny){
+    wrap.querySelector('.rcw').innerHTML=`<p style="text-align:center;padding:40px 0;font-size:12px;color:var(--mu);">${t.noScore||'점수 미입력'}</p>`;
+    document.getElementById('weakSubjects').innerHTML='';return;
+  }
+  const labels=[t.sKor||'국어',t.sEng||'영어',t.sMath||'수학',t.sSoc||'사회',t.sSci||'과학'];
+  const child=[sc.kor,sc.eng,sc.math,sc.soc,sc.sci];
+  const nat=[AVG_N.kor,AVG_N.eng,AVG_N.math,AVG_N.soc,AVG_N.sci];
+  const poh=[AVG_P.kor,AVG_P.eng,AVG_P.math,AVG_P.soc,AVG_P.sci];
+  if(radarInst){radarInst.destroy();radarInst=null;}
+  const cw=wrap.querySelector('.rcw');cw.innerHTML='<canvas id="radarChart"></canvas>';
+  const ctx=document.getElementById('radarChart').getContext('2d');
+  radarInst=new Chart(ctx,{type:'radar',data:{labels,datasets:[
+    {label:t.legChild,data:child,backgroundColor:'rgba(232,98,42,.2)',borderColor:'rgba(232,98,42,.9)',pointBackgroundColor:'rgba(232,98,42,1)',borderWidth:2,pointRadius:4},
+    {label:t.legNat,data:nat,backgroundColor:'rgba(61,122,95,.1)',borderColor:'rgba(61,122,95,.7)',pointBackgroundColor:'rgba(61,122,95,.8)',borderWidth:1.5,pointRadius:3,borderDash:[4,4]},
+    {label:t.legReg,data:poh,backgroundColor:'rgba(100,149,237,.1)',borderColor:'rgba(100,149,237,.7)',pointBackgroundColor:'rgba(100,149,237,.8)',borderWidth:1.5,pointRadius:3,borderDash:[2,4]},
+  ]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:100,ticks:{stepSize:20,font:{size:9}},pointLabels:{font:{size:11,weight:'700'},color:'#2E1A0E'},grid:{color:'rgba(0,0,0,.08)'},angleLines:{color:'rgba(0,0,0,.08)'}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.raw===null?'미입력':c.raw+'점'}`}}}}});
+  const subNames={kor:t.sKor||'국어',eng:t.sEng||'영어',math:t.sMath||'수학',soc:t.sSoc||'사회',sci:t.sSci||'과학'};
+  const weak=[];
+  if(sc.kor!==null&&sc.kor<AVG_N.kor) weak.push(`${subNames.kor}(${sc.kor}/${AVG_N.kor})`);
+  if(sc.eng!==null&&sc.eng<AVG_N.eng) weak.push(`${subNames.eng}(${sc.eng}/${AVG_N.eng})`);
+  if(sc.math!==null&&sc.math<AVG_N.math) weak.push(`${subNames.math}(${sc.math}/${AVG_N.math})`);
+  if(sc.soc!==null&&sc.soc<AVG_N.soc) weak.push(`${subNames.soc}(${sc.soc}/${AVG_N.soc})`);
+  if(sc.sci!==null&&sc.sci<AVG_N.sci) weak.push(`${subNames.sci}(${sc.sci}/${AVG_N.sci})`);
+  document.getElementById('weakSubjects').innerHTML=weak.length
+    ?`<strong>${t.weakLabel||'보충 추천 과목:'}</strong> ${weak.join(' · ')}`
+    :`<span style="color:var(--ac)">${t.allGoodScore||'모든 입력 과목이 전국 평균 이상입니다.'}</span>`;
+}
+
+// ── 바우처 렌더 ──
+function renderVouchers(t){
+  const sc=ui.scores;
+  const subNames={kor:t.sKor||'국어',eng:t.sEng||'영어',math:t.sMath||'수학',soc:t.sSoc||'사회',sci:t.sSci||'과학'};
+  const weak=[];
+  if(sc.kor!==null&&sc.kor<AVG_N.kor) weak.push(subNames.kor);
+  if(sc.eng!==null&&sc.eng<AVG_N.eng) weak.push(subNames.eng);
+  if(sc.math!==null&&sc.math<AVG_N.math) weak.push(subNames.math);
+  if(sc.soc!==null&&sc.soc<AVG_N.soc) weak.push(subNames.soc);
+  if(sc.sci!==null&&sc.sci<AVG_N.sci) weak.push(subNames.sci);
+  const hasWeak=weak.length>0;
+  document.getElementById('voucherNotice').innerHTML=hasWeak
+    ?`💡 <strong>${weak.join(', ')}</strong> ${t.voucherNoticeWeak||'과목이 전국 평균보다 낮습니다. 아래 방과후 수업을 추천합니다.'}`
+    :`💡 ${t.voucherNoticeAll||'방과후 바우처 신청 가능한 수업 목록입니다.'}`;
+  const sorted=[...VOUCHERS].sort((a,b)=>{
+    const aR=a.weakFor.some(w=>weak.some(ws=>ws===w||w.includes(ws)||ws.includes(w)));
+    const bR=b.weakFor.some(w=>weak.some(ws=>ws===w||w.includes(ws)||ws.includes(w)));
+    return(bR?1:0)-(aR?1:0);
+  });
+  const vl=document.getElementById('voucherList');vl.innerHTML='';
+  sorted.forEach(v=>{
+    const isR=v.weakFor.some(w=>weak.some(ws=>ws===w||w.includes(ws)||ws.includes(w)));
+    const subj=v.subject[lang]||v.subject.ko||v.subject.en;
+    const div=document.createElement('div');
+    div.className='vc';
+    if(isR) div.style.borderColor='#ffb88c';
+    div.innerHTML=`<div class="vci"><div>${isR?`<span style="font-size:10px;background:var(--pr);color:#fff;border-radius:7px;padding:1px 6px;margin-right:3px;vertical-align:middle;">${t.recBadge||'추천'}</span>`:''}<span class="vsj">${subj}</span><div class="vtm">🕐 ${v.time}</div><div class="vsc">🏫 ${v.school}</div></div><div style="text-align:right"><div class="${v.free?'bf':'bp2'}">${v.free?(t.freeLbl||'무료'):(t.paidLbl||'유료')}</div><div class="seats">${t.seatsLbl||'잔여석'} ${v.seats}</div></div></div><div class="vth">${t.tapHint||'탭하여 상세 정보 및 신청 →'}</div>`;
+    div.addEventListener('click',()=>openVoucherModal(v,t));
+    vl.appendChild(div);
+  });
+}
+
+// ── 규정 렌더 ──
+function renderRegs(t,cat){
+  // 카테고리 탭
+  const cats=[
+    {k:'all',l:t.regCatAll||'전체'},
+    {k:'admit',l:t.regCatAdmit||'입학 지원'},
+    {k:'learn',l:t.regCatLearn||'학습 지원'},
+    {k:'life',l:t.regCatLife||'생활 지원'},
+    {k:'counsel',l:t.regCatCounsel||'상담·심리'},
+  ];
+  const rc=document.getElementById('regCats');rc.innerHTML='';
+  cats.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='rcat'+(c.k===cat?' active':'');
+    btn.textContent=c.l;
+    btn.onclick=()=>renderRegs(LANG[lang]||LANG.en,c.k);
+    rc.appendChild(btn);
+  });
+  // 규정 목록
+  const rl=document.getElementById('regList');rl.innerHTML='';
+  const filtered=REGS.filter(r=>cat==='all'||r.cat===cat);
+  filtered.forEach((r,idx)=>{
+    const title=r.title[lang]||r.title.ko||r.title.en;
+    const body=r.body[lang]||r.body.ko||r.body.en;
+    const items=(r.items[lang]||r.items.ko||r.items.en||[]);
+    const div=document.createElement('div');div.className='rc';
+    div.innerHTML=`
+      <button class="rq" id="rq${idx}" onclick="toggleReg(${idx})">
+        <span>${title}</span><span class="rqc">›</span>
+      </button>
+      <div class="ra" id="ra${idx}">
+        <div class="ra-body">${body}</div>
+        <div class="ra-items">${items.map(it=>`<div class="ra-item"><div class="ra-dot"></div><div>${it}</div></div>`).join('')}</div>
+        <a class="ra-link" href="${r.link}" target="_blank">🔗 ${title} 바로가기</a>
+        <div class="ra-src">📌 ${r.src}</div>
+      </div>`;
+    rl.appendChild(div);
+  });
+}
+function toggleReg(idx){
+  document.getElementById('rq'+idx).classList.toggle('open');
+  document.getElementById('ra'+idx).classList.toggle('open');
+}
+
+// ── 탭 전환 ──
+function switchTab(tab){
+  const map={sch:'Sch',learn:'Learn',reg:'Reg'};
+  Object.keys(map).forEach(k=>{
+    document.getElementById('tc'+map[k]).classList.toggle('hidden',k!==tab);
+    document.getElementById('tab'+map[k]).classList.toggle('active',k===tab);
+  });
+}
+
+// 초기화
+updateDong();
+go(0);
+</script>
+</body>
+</html>

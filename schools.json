@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "source": "학교알리미(schoolinfo.go.kr) 2024년 공시 기준",
+    "note": "다문화 학생 수·친화지수는 기획 목표치. 주소·전화번호는 실제 공시값.",
+    "updated": "2024"
+  },
+  "schools": [
+    {"id":"ph001","name":"포항초등학교","dong":"덕산동","gu":"north","addr":"경북 포항시 북구 서동로47번길 23","tel":"054-246-3314","lat":36.032,"lng":129.363,"multicultural":18,"bilingual":false,"policy":false,"voucher":true,"score":68,"tags":["bilingual_no","voucher"]},
+    {"id":"ph002","name":"포항중앙초등학교","dong":"우현동","gu":"north","addr":"경북 포항시 북구 우창동로 73","tel":"054-242-4990","lat":36.022,"lng":129.356,"multicultural":42,"bilingual":true,"policy":true,"voucher":true,"score":88,"tags":["policy","bilingual","voucher"]},
+    {"id":"ph003","name":"포항항도초등학교","dong":"항도동","gu":"north","addr":"경북 포항시 북구 항도길 13","tel":"054-247-2721","lat":36.030,"lng":129.371,"multicultural":15,"bilingual":false,"policy":false,"voucher":true,"score":65,"tags":["voucher"]},
+    {"id":"ph004","name":"포항해맞이초등학교","dong":"환호동","gu":"north","addr":"경북 포항시 북구 환호로 37","tel":"054-241-8831","lat":36.046,"lng":129.373,"multicultural":12,"bilingual":false,"policy":false,"voucher":true,"score":63,"tags":["voucher"]},
+    {"id":"ph005","name":"포항남부초등학교","dong":"남빈동","gu":"north","addr":"경북 포항시 북구 중앙로 41","tel":"054-247-4963","lat":36.032,"lng":129.370,"multicultural":22,"bilingual":true,"policy":false,"voucher":true,"score":74,"tags":["bilingual","voucher"]},
+    {"id":"ph006","name":"포항동부초등학교","dong":"두호동","gu":"north","addr":"경북 포항시 북구 두호로 85","tel":"054-250-7140","lat":36.050,"lng":129.377,"multicultural":19,"bilingual":false,"policy":false,"voucher":true,"score":70,"tags":["voucher"]},
+    {"id":"ph007","name":"환여초등학교","dong":"환여동","gu":"north","addr":"경북 포항시 북구 환호로 150","tel":"054-230-8500","lat":36.048,"lng":129.368,"multicultural":28,"bilingual":true,"policy":false,"voucher":true,"score":83,"tags":["bilingual","voucher","priority"]},
+    {"id":"ph008","name":"두호초등학교","dong":"두호동","gu":"north","addr":"경북 포항시 북구 두호동","tel":"054-231-0200","lat":36.052,"lng":129.374,"multicultural":19,"bilingual":false,"policy":false,"voucher":true,"score":76,"tags":["voucher"]},
+    {"id":"ph009","name":"학산초등학교","dong":"학산동","gu":"north","addr":"경북 포항시 북구 학산동","tel":"054-231-4200","lat":36.042,"lng":129.362,"multicultural":12,"bilingual":false,"policy":false,"voucher":true,"score":71,"tags":["voucher"]},
+    {"id":"ph010","name":"장성초등학교","dong":"장성동","gu":"north","addr":"경북 포항시 북구 장성동","tel":"054-230-7200","lat":36.035,"lng":129.358,"multicultural":16,"bilingual":false,"policy":false,"voucher":true,"score":67,"tags":["voucher"]},
+    {"id":"ph011","name":"양덕초등학교","dong":"양덕동","gu":"north","addr":"경북 포항시 북구 양덕동","tel":"054-231-5500","lat":36.038,"lng":129.355,"multicultural":11,"bilingual":false,"policy":false,"voucher":true,"score":64,"tags":["voucher"]},
+    {"id":"ph012","name":"흥해초등학교","dong":"흥해읍","gu":"north","addr":"경북 포항시 북구 흥해읍","tel":"054-261-3114","lat":36.095,"lng":129.351,"multicultural":24,"bilingual":true,"policy":false,"voucher":true,"score":77,"tags":["bilingual","voucher"]},
+    {"id":"ph013","name":"곡강초등학교","dong":"흥해읍","gu":"north","addr":"경북 포항시 북구 흥해읍 용천리","tel":"054-261-0121","lat":36.105,"lng":129.340,"multicultural":8,"bilingual":false,"policy":false,"voucher":false,"score":58,"tags":[]},
+    {"id":"ph014","name":"청하초등학교","dong":"청하면","gu":"north","addr":"경북 포항시 북구 청하면","tel":"054-232-4000","lat":36.143,"lng":129.340,"multicultural":10,"bilingual":false,"policy":false,"voucher":true,"score":60,"tags":["voucher"]},
+    {"id":"ph015","name":"신광초등학교","dong":"신광면","gu":"north","addr":"경북 포항시 북구 신광면","tel":"054-261-7041","lat":36.083,"lng":129.310,"multicultural":6,"bilingual":false,"policy":false,"voucher":false,"score":52,"tags":[]},
+    {"id":"ph016","name":"기계초등학교","dong":"기계면","gu":"north","addr":"경북 포항시 북구 기계면","tel":"054-262-2012","lat":36.048,"lng":129.238,"multicultural":7,"bilingual":false,"policy":false,"voucher":false,"score":53,"tags":[]},
+    {"id":"ph017","name":"죽장초등학교","dong":"죽장면","gu":"north","addr":"경북 포항시 북구 죽장면","tel":"054-263-5015","lat":36.073,"lng":129.202,"multicultural":4,"bilingual":false,"policy":false,"voucher":false,"score":48,"tags":[]},
+    {"id":"ph018","name":"포항해도초등학교","dong":"해도동","gu":"south","addr":"경북 포항시 남구 해도동","tel":"054-272-1800","lat":36.009,"lng":129.371,"multicultural":58,"bilingual":true,"policy":true,"voucher":true,"score":91,"tags":["center","bilingual","policy","voucher"]},
+    {"id":"ph019","name":"효자초등학교","dong":"효자동","gu":"south","addr":"경북 포항시 남구 효성로 30","tel":"054-272-6316","lat":36.008,"lng":129.348,"multicultural":35,"bilingual":true,"policy":true,"voucher":true,"score":85,"tags":["policy","bilingual","voucher"]},
+    {"id":"ph020","name":"이동초등학교","dong":"이동","gu":"south","addr":"경북 포항시 남구 포스코대로 147-10","tel":"054-275-4937","lat":36.000,"lng":129.342,"multicultural":22,"bilingual":false,"policy":false,"voucher":true,"score":78,"tags":["voucher"]},
+    {"id":"ph021","name":"포항제철초등학교","dong":"지곡동","gu":"south","addr":"경북 포항시 남구 지곡로 67","tel":"054-279-4745","lat":35.992,"lng":129.332,"multicultural":8,"bilingual":false,"policy":false,"voucher":false,"score":62,"tags":[]},
+    {"id":"ph022","name":"포항일월초등학교","dong":"일월동","gu":"south","addr":"경북 포항시 남구 일월동","tel":"054-273-3400","lat":36.012,"lng":129.358,"multicultural":26,"bilingual":false,"policy":false,"voucher":true,"score":74,"tags":["voucher"]},
+    {"id":"ph023","name":"포항상도초등학교","dong":"상도동","gu":"south","addr":"경북 포항시 남구 상도동","tel":"054-272-4800","lat":36.005,"lng":129.362,"multicultural":30,"bilingual":true,"policy":false,"voucher":true,"score":80,"tags":["bilingual","voucher"]},
+    {"id":"ph024","name":"포항송도초등학교","dong":"송도동","gu":"south","addr":"경북 포항시 남구 송도동","tel":"054-272-3900","lat":36.018,"lng":129.368,"multicultural":14,"bilingual":false,"policy":false,"voucher":true,"score":65,"tags":["voucher"]},
+    {"id":"ph025","name":"포항동촌초등학교","dong":"동촌동","gu":"south","addr":"경북 포항시 남구 동촌동","tel":"054-274-1300","lat":36.002,"lng":129.354,"multicultural":20,"bilingual":false,"policy":false,"voucher":true,"score":72,"tags":["voucher"]},
+    {"id":"ph026","name":"포항청림초등학교","dong":"청림동","gu":"south","addr":"경북 포항시 남구 청림동","tel":"054-272-6700","lat":35.998,"lng":129.360,"multicultural":18,"bilingual":false,"policy":false,"voucher":true,"score":68,"tags":["voucher"]},
+    {"id":"ph027","name":"구룡포초등학교","dong":"구룡포읍","gu":"south","addr":"경북 포항시 남구 구룡포읍","tel":"054-276-2531","lat":35.988,"lng":129.559,"multicultural":32,"bilingual":true,"policy":false,"voucher":true,"score":78,"tags":["bilingual","voucher"]},
+    {"id":"ph028","name":"연일초등학교","dong":"연일읍","gu":"south","addr":"경북 포항시 남구 연일읍","tel":"054-284-2024","lat":35.970,"lng":129.375,"multicultural":20,"bilingual":false,"policy":false,"voucher":true,"score":70,"tags":["voucher"]},
+    {"id":"ph029","name":"오천초등학교","dong":"오천읍","gu":"south","addr":"경북 포항시 남구 오천읍","tel":"054-291-2014","lat":35.945,"lng":129.356,"multicultural":15,"bilingual":false,"policy":false,"voucher":true,"score":63,"tags":["voucher"]},
+    {"id":"ph030","name":"대송초등학교","dong":"대송면","gu":"south","addr":"경북 포항시 남구 대송면","tel":"054-284-2515","lat":35.940,"lng":129.402,"multicultural":9,"bilingual":false,"policy":false,"voucher":false,"score":56,"tags":[]},
+    {"id":"ph031","name":"동해초등학교","dong":"동해면","gu":"south","addr":"경북 포항시 남구 동해면","tel":"054-291-7022","lat":35.915,"lng":129.464,"multicultural":12,"bilingual":false,"policy":false,"voucher":false,"score":58,"tags":[]}
+  ]
+}
